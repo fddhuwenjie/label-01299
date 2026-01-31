@@ -1,0 +1,121 @@
+<!-- 首页 -->
+<view class="home-page">
+  <!-- 门店信息 -->
+  <view class="store-bar" bindtap="selectStore">
+    <view class="store-info">
+      <image class="store-icon" src="https://img.icons8.com/color/48/marker.png" mode="aspectFit" />
+      <view class="store-detail">
+        <text class="store-name">{{currentStore.name}}</text>
+        <text class="store-address">{{currentStore.address}}</text>
+      </view>
+    </view>
+    <text class="store-arrow">切换 ›</text>
+  </view>
+
+  <!-- 轮播图 -->
+  <swiper class="banner-swiper" autoplay circular indicator-dots indicator-color="rgba(255,255,255,0.5)" indicator-active-color="#fff">
+    <swiper-item wx:for="{{banners}}" wx:key="id">
+      <image class="banner-image" src="{{item.image}}" mode="aspectFill" />
+    </swiper-item>
+  </swiper>
+
+  <!-- 分类入口 -->
+  <view class="category-section card">
+    <view class="section-title">精选分类</view>
+    <view class="category-grid">
+      <view class="category-item" wx:for="{{categories}}" wx:key="id" bindtap="goToCategory" data-id="{{item.id}}">
+        <view class="category-icon">
+          <image src="{{item.icon || 'https://img.icons8.com/color/96/coffee-beans-.png'}}" mode="aspectFit" />
+        </view>
+        <text class="category-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷点单入口 -->
+  <view class="quick-order card" bindtap="goToOrder">
+    <view class="quick-order-content">
+      <image class="quick-order-icon" src="https://img.icons8.com/color/96/coffee-to-go.png" mode="aspectFit" />
+      <view class="quick-order-text">
+        <text class="quick-order-title">立即点单</text>
+        <text class="quick-order-desc">精选好咖啡，醇香每一杯</text>
+      </view>
+    </view>
+    <view class="quick-order-arrow">
+      <text class="iconfont">›</text>
+    </view>
+  </view>
+
+  <!-- 热门推荐 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">热门推荐</text>
+      <text class="section-more" bindtap="goToOrder">查看更多 ›</text>
+    </view>
+    <scroll-view class="hot-scroll" scroll-x enable-flex>
+      <view class="hot-item" wx:for="{{hotProducts}}" wx:key="id" bindtap="goToProduct" data-id="{{item.id}}">
+        <image class="hot-image" src="{{item.image || 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=240&h=240&fit=crop'}}" mode="aspectFill" />
+        <view class="hot-info">
+          <text class="hot-name">{{item.name}}</text>
+          <view class="hot-bottom">
+            <text class="price">{{item.price}}</text>
+            <view class="add-btn" catchtap="quickAdd" data-product="{{item}}">+</view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 新品上市 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">新品上市</text>
+    </view>
+    <view class="new-products">
+      <view class="new-item" wx:for="{{newProducts}}" wx:key="id" bindtap="goToProduct" data-id="{{item.id}}">
+        <image class="new-image" src="{{item.image || 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=240&h=240&fit=crop'}}" mode="aspectFill" />
+        <view class="new-info">
+          <text class="new-name">{{item.name}}</text>
+          <text class="new-desc">{{item.description}}</text>
+          <view class="new-bottom">
+            <text class="price">{{item.price}}</text>
+            <view class="add-btn" catchtap="quickAdd" data-product="{{item}}">+</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部间距 -->
+  <view class="bottom-space"></view>
+
+  <!-- 门店选择弹窗 -->
+  <view class="store-popup {{showStorePopup ? 'show' : ''}}" bindtap="hideStorePopup">
+    <view class="store-popup-content" catchtap="stopPropagation">
+      <view class="popup-header">
+        <text class="popup-title">选择门店</text>
+        <text class="popup-close" bindtap="hideStorePopup">×</text>
+      </view>
+      <scroll-view class="store-list" scroll-y>
+        <view class="store-item {{currentStore.id === item.id ? 'active' : ''}}" 
+              wx:for="{{stores}}" 
+              wx:key="id" 
+              bindtap="chooseStore"
+              data-store="{{item}}">
+          <view class="store-item-left">
+            <image class="store-item-icon" src="https://img.icons8.com/color/48/marker.png" mode="aspectFit" />
+            <view class="store-item-info">
+              <text class="store-item-name">{{item.name}}</text>
+              <text class="store-item-address">{{item.address}}</text>
+              <text class="store-item-time">营业时间: 08:00-22:00</text>
+            </view>
+          </view>
+          <view class="store-item-right">
+            <text class="store-item-distance">{{item.distance}}</text>
+            <view class="store-item-check" wx:if="{{currentStore.id === item.id}}">✓</view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

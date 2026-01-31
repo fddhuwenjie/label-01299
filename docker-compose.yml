@@ -1,0 +1,72 @@
+services:
+  # MySQL 数据库 (使用支持ARM和X86的镜像)
+  mysql:
+    image: mysql:8.0
+    platform: linux/amd64
+    container_name: coffee-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: coffee123
+      MYSQL_DATABASE: coffee_shop
+      MYSQL_CHARSET: utf8mb4
+      MYSQL_COLLATION: utf8mb4_unicode_ci
+    volumes:
+      - mysql_data:/var/lib/mysql
+    # MySQL 仅供内部服务访问，如需外部访问可取消下面注释
+    # ports:
+    #   - "3306:3306"
+    networks:
+      - coffee-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-pcoffee123"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # 后端 API 服务
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: coffee-backend
+    restart: always
+    environment:
+      PORT: 3000
+      DB_HOST: mysql
+      DB_USER: root
+      DB_PASSWORD: coffee123
+      DB_NAME: coffee_shop
+      JWT_SECRET: coffee-shop-secret-key-2024
+      BASE_URL: http://localhost:8081
+    ports:
+      - "3000:3000"
+    volumes:
+      - uploads_data:/app/uploads
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - coffee-network
+
+  # 管理后台前端
+  frontend-admin:
+    build:
+      context: ./frontend-admin
+      dockerfile: Dockerfile
+    container_name: coffee-frontend-admin
+    restart: always
+    ports:
+      - "8081:80"
+    depends_on:
+      - backend
+    networks:
+      - coffee-network
+
+networks:
+  coffee-network:
+    driver: bridge
+
+volumes:
+  mysql_data:
+  uploads_data:

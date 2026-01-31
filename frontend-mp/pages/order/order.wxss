@@ -1,0 +1,350 @@
+/* 点单页面样式 */
+.order-page {
+  display: flex;
+  height: 100vh;
+  background-color: #f5f5f5;
+  padding-bottom: 220rpx;
+  box-sizing: border-box;
+}
+
+/* 左侧分类列表 */
+.category-list {
+  width: 180rpx;
+  background-color: #f8f8f8;
+  height: 100%;
+}
+
+.category-item {
+  height: 100rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  color: #666;
+  position: relative;
+}
+
+.category-item.active {
+  background-color: #fff;
+  color: #8B4513;
+  font-weight: bold;
+}
+
+.category-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6rpx;
+  height: 40rpx;
+  background-color: #8B4513;
+  border-radius: 3rpx;
+}
+
+/* 右侧商品列表 */
+.product-list {
+  flex: 1;
+  height: 100%;
+  padding: 20rpx;
+  box-sizing: border-box;
+}
+
+.product-item {
+  display: flex;
+  background-color: #fff;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.product-image {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 8rpx;
+  flex-shrink: 0;
+}
+
+.product-info {
+  flex: 1;
+  margin-left: 20rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.product-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.product-desc {
+  font-size: 22rpx;
+  color: #999;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.product-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.price {
+  color: #E74C3C;
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.price::before {
+  content: '¥';
+  font-size: 22rpx;
+}
+
+.add-btn {
+  width: 48rpx;
+  height: 48rpx;
+  background: linear-gradient(135deg, #A0522D, #8B4513);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 36rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.list-bottom {
+  height: 40rpx;
+}
+
+/* 购物车栏 */
+.cart-bar {
+  position: fixed;
+  bottom: 100rpx;
+  left: 0;
+  right: 0;
+  height: 100rpx;
+  background-color: #2d2d2d;
+  display: flex;
+  align-items: center;
+  padding: 0 20rpx;
+  padding-bottom: env(safe-area-inset-bottom);
+  z-index: 100;
+}
+
+.cart-info {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.cart-icon-wrapper {
+  position: relative;
+  margin-right: 20rpx;
+}
+
+.cart-icon {
+  width: 60rpx;
+  height: 60rpx;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -10rpx;
+  right: -10rpx;
+  min-width: 32rpx;
+  height: 32rpx;
+  line-height: 32rpx;
+  border-radius: 16rpx;
+  background-color: #E74C3C;
+  color: #fff;
+  font-size: 20rpx;
+  text-align: center;
+  padding: 0 6rpx;
+}
+
+.cart-price {
+  display: flex;
+  align-items: baseline;
+}
+
+.price-label {
+  color: #fff;
+  font-size: 24rpx;
+}
+
+.price-value {
+  color: #fff;
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.cart-empty {
+  color: #999;
+  font-size: 26rpx;
+}
+
+.cart-btn {
+  width: 200rpx;
+  height: 72rpx;
+  background: linear-gradient(135deg, #A0522D, #8B4513);
+  border-radius: 36rpx;
+  color: #fff;
+  font-size: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-btn.disabled {
+  background: #666;
+}
+
+/* 购物车弹窗 */
+.cart-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 99;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s;
+}
+
+.cart-popup.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.cart-content {
+  position: absolute;
+  bottom: 200rpx;
+  left: 0;
+  right: 0;
+  max-height: 60vh;
+  background-color: #fff;
+  border-radius: 24rpx 24rpx 0 0;
+  transform: translateY(100%);
+  transition: transform 0.3s;
+}
+
+.cart-popup.show .cart-content {
+  transform: translateY(0);
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.cart-title {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.cart-clear {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.cart-list {
+  max-height: calc(60vh - 100rpx);
+  padding: 0 30rpx;
+}
+
+.cart-item {
+  display: flex;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.item-image {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 8rpx;
+  flex-shrink: 0;
+}
+
+.item-info {
+  flex: 1;
+  margin-left: 20rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.item-name {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.item-specs {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.item-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.item-price {
+  color: #E74C3C;
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+}
+
+.qty-btn {
+  width: 48rpx;
+  height: 48rpx;
+  border: 1rpx solid #ddd;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  color: #666;
+}
+
+.qty-num {
+  width: 60rpx;
+  text-align: center;
+  font-size: 28rpx;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100rpx 0;
+}
+
+.empty-state image {
+  width: 200rpx;
+  height: 200rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-state text {
+  color: #999;
+  font-size: 28rpx;
+}

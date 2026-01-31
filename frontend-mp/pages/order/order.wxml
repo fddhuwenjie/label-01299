@@ -1,0 +1,92 @@
+<!-- 点单页面 -->
+<view class="order-page">
+  <!-- 左侧分类列表 -->
+  <scroll-view class="category-list" scroll-y>
+    <view 
+      class="category-item {{currentCategory === index ? 'active' : ''}}" 
+      wx:for="{{categories}}" 
+      wx:key="id"
+      data-index="{{index}}"
+      bindtap="switchCategory"
+    >
+      <text>{{item.name}}</text>
+    </view>
+  </scroll-view>
+
+  <!-- 右侧商品列表 -->
+  <scroll-view class="product-list" scroll-y>
+    <view class="product-item" wx:for="{{products}}" wx:key="id">
+      <image 
+        class="product-image" 
+        src="{{item.image || 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=240&h=240&fit=crop'}}" 
+        mode="aspectFill"
+        bindtap="goToProduct"
+        data-id="{{item.id}}"
+      />
+      <view class="product-info">
+        <text class="product-name" bindtap="goToProduct" data-id="{{item.id}}">{{item.name}}</text>
+        <text class="product-desc">{{item.description}}</text>
+        <view class="product-bottom">
+          <text class="price">{{item.price}}</text>
+          <view class="add-btn" catchtap="addToCart" data-product="{{item}}">+</view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{products.length === 0 && !loading}}">
+      <image src="https://img.icons8.com/color/200/nothing-found.png" mode="aspectFit" />
+      <text>暂无商品</text>
+    </view>
+    
+    <!-- 底部间距 -->
+    <view class="list-bottom"></view>
+  </scroll-view>
+
+  <!-- 购物车栏 -->
+  <view class="cart-bar">
+    <view class="cart-info" bindtap="toggleCart">
+      <view class="cart-icon-wrapper">
+        <image class="cart-icon" src="https://img.icons8.com/color/96/shopping-cart.png" mode="aspectFit" />
+        <text class="cart-badge" wx:if="{{cartCount > 0}}">{{cartCount}}</text>
+      </view>
+      <view class="cart-price" wx:if="{{cartCount > 0}}">
+        <text class="price-label">¥</text>
+        <text class="price-value">{{cartTotal}}</text>
+      </view>
+      <text class="cart-empty" wx:else>购物车是空的</text>
+    </view>
+    <view class="cart-btn {{cartCount > 0 ? '' : 'disabled'}}" bindtap="submitOrder">
+      去结算
+    </view>
+  </view>
+
+  <!-- 购物车弹窗 -->
+  <view class="cart-popup {{showCart ? 'show' : ''}}" bindtap="hideCart">
+    <view class="cart-content" catchtap="stopPropagation">
+      <view class="cart-header">
+        <text class="cart-title">购物车</text>
+        <text class="cart-clear" bindtap="clearCart">清空</text>
+      </view>
+      <scroll-view class="cart-list" scroll-y>
+        <view class="cart-item" wx:for="{{cart}}" wx:key="index">
+          <image class="item-image" src="{{item.product.image || 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=240&h=240&fit=crop'}}" mode="aspectFill" />
+          <view class="item-info">
+            <text class="item-name">{{item.product.name}}</text>
+            <text class="item-specs" wx:if="{{item.specs && (item.specs.size || item.specs.temperature)}}">
+              {{item.specs.size || ''}}{{item.specs.size && item.specs.temperature ? ' / ' : ''}}{{item.specs.temperature || ''}}
+            </text>
+            <view class="item-bottom">
+              <text class="item-price">¥{{item.product.price}}</text>
+              <view class="quantity-control">
+                <view class="qty-btn" data-index="{{index}}" bindtap="decreaseQuantity">-</view>
+                <text class="qty-num">{{item.quantity}}</text>
+                <view class="qty-btn" data-index="{{index}}" bindtap="increaseQuantity">+</view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

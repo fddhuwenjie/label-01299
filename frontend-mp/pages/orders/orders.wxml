@@ -1,0 +1,81 @@
+<!-- 订单列表页面 -->
+<view class="orders-page">
+  <!-- Tab栏 -->
+  <view class="tabs">
+    <view 
+      class="tab-item {{currentTab === item.key ? 'active' : ''}}" 
+      wx:for="{{tabs}}" 
+      wx:key="key"
+      data-key="{{item.key}}"
+      bindtap="switchTab"
+    >
+      <text>{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 订单列表 -->
+  <view class="order-list">
+    <view class="order-card" wx:for="{{orders}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+      <!-- 订单头部 -->
+      <view class="order-header">
+        <text class="order-no">订单号：{{item.order_no}}</text>
+        <text class="order-status status-{{item.status}}">
+          {{item.status === 'pending' ? '待支付' : item.status === 'paid' ? '待制作' : item.status === 'making' ? '制作中' : item.status === 'ready' ? '待取餐' : item.status === 'completed' ? '已完成' : '已取消'}}
+        </text>
+      </view>
+      
+      <!-- 订单商品 -->
+      <view class="order-items">
+        <view class="item" wx:for="{{item.items}}" wx:for-item="product" wx:key="id">
+          <image class="item-image" src="{{product.product_image || 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=240&h=240&fit=crop'}}" mode="aspectFill" />
+          <view class="item-info">
+            <text class="item-name">{{product.product_name}}</text>
+            <text class="item-specs" wx:if="{{product.specs}}">
+              <block wx:if="{{product.specs.size}}">{{product.specs.size}}</block>
+              <block wx:if="{{product.specs.size && product.specs.temperature}}"> / </block>
+              <block wx:if="{{product.specs.temperature}}">{{product.specs.temperature}}</block>
+            </text>
+          </view>
+          <view class="item-right">
+            <text class="item-price">¥{{product.price}}</text>
+            <text class="item-qty">x{{product.quantity}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 取餐码 -->
+      <view class="pickup-code" wx:if="{{item.status === 'ready' || item.status === 'paid' || item.status === 'making'}}">
+        <text class="code-label">取餐码</text>
+        <text class="code-value">{{item.pickup_code}}</text>
+      </view>
+      
+      <!-- 订单底部 -->
+      <view class="order-footer">
+        <view class="order-total">
+          <text>共{{item.items.length}}件商品</text>
+          <text class="total-price">实付：<text class="price">¥{{item.total_amount}}</text></text>
+        </view>
+        <view class="order-actions" catchtap="stopPropagation">
+          <view class="action-btn outline" wx:if="{{item.status === 'paid'}}" catchtap="cancelOrder" data-id="{{item.id}}">取消订单</view>
+          <view class="action-btn primary" wx:if="{{item.status === 'completed'}}" catchtap="reorder" data-order="{{item}}">再来一单</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{orders.length === 0 && !loading}}">
+      <image src="https://img.icons8.com/color/200/purchase-order.png" mode="aspectFit" />
+      <text>暂无订单</text>
+    </view>
+
+    <!-- 加载状态 -->
+    <view class="loading-more" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+
+    <!-- 没有更多 -->
+    <view class="no-more" wx:if="{{!hasMore && orders.length > 0}}">
+      <text>没有更多了</text>
+    </view>
+  </view>
+</view>

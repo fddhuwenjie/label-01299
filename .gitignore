@@ -1,0 +1,45 @@
+# ===== 通用 =====
+.DS_Store
+*.log
+*.tmp
+*.temp
+.env
+.env.local
+.env.*.local
+
+# ===== IDE =====
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ===== 后端 (backend) =====
+backend/node_modules/
+backend/npm-debug.log*
+backend/yarn-debug.log*
+backend/yarn-error.log*
+backend/.env
+
+# ===== 管理后台 (frontend-admin) =====
+frontend-admin/node_modules/
+frontend-admin/dist/
+frontend-admin/npm-debug.log*
+frontend-admin/yarn-debug.log*
+frontend-admin/yarn-error.log*
+frontend-admin/.env
+
+# ===== 微信小程序 (frontend-mp) =====
+frontend-mp/node_modules/
+frontend-mp/miniprogram_npm/
+frontend-mp/project.private.config.json
+
+# ===== Docker =====
+*.log
+docker-compose.override.yml
+
+# ===== 其他 =====
+coverage/
+*.tgz
+.npm
+.eslintcache
+.stylelintcache

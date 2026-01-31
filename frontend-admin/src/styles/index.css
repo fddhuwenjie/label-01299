@@ -1,0 +1,80 @@
+/* 全局样式 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Element Plus 覆盖样式 */
+.el-menu {
+  border-right: none !important;
+}
+
+.el-card {
+  border-radius: 8px;
+}
+
+/* 表格样式 */
+.el-table {
+  border-radius: 8px;
+}
+
+/* 表格单元格垂直居中 */
+.el-table .el-table__cell {
+  vertical-align: middle !important;
+}
+
+.el-table .cell {
+  line-height: 1.5;
+}
+
+/* 表头居左 */
+.el-table th.el-table__cell .cell {
+  text-align: left;
+}
+
+/* 操作按钮不换行且居中 */
+.el-table .table-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+
+/* 页面通用样式 */
+.page-container {
+  padding: 20px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.page-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* 卡片样式 */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 状态标签 */
+.status-pending { color: #E74C3C; }
+.status-paid { color: #F39C12; }
+.status-making { color: #3498DB; }
+.status-ready { color: #27AE60; }
+.status-completed { color: #95A5A6; }
+.status-cancelled { color: #95A5A6; }

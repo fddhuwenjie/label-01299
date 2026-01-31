@@ -1,0 +1,89 @@
+<!-- 我的页面 -->
+<view class="mine-page">
+  <!-- 用户信息区域 -->
+  <view class="user-section">
+    <view class="user-bg"></view>
+    <view class="user-content">
+      <!-- 已登录 -->
+      <block wx:if="{{isLogin}}">
+        <view class="user-info" bindtap="getUserProfile">
+          <image class="avatar" src="{{avatarUrl}}" mode="aspectFill" binderror="onAvatarError" />
+          <view class="user-detail">
+            <text class="nickname">{{userInfo.nickname || '咖啡爱好者'}}</text>
+            <text class="phone" wx:if="{{userInfo.phone}}">{{userInfo.phone}}</text>
+          </view>
+        </view>
+      </block>
+      <!-- 未登录 -->
+      <block wx:else>
+        <view class="login-prompt" bindtap="handleLogin">
+          <view class="avatar default-avatar">
+            <text class="avatar-icon">☕</text>
+          </view>
+          <view class="user-detail">
+            <text class="login-text">点击登录</text>
+            <text class="login-desc">登录后享受更多权益</text>
+          </view>
+        </view>
+      </block>
+
+      <!-- 统计数据 -->
+      <view class="stats-row" wx:if="{{isLogin}}">
+        <view class="stat-item">
+          <text class="stat-value">{{stats.total_orders}}</text>
+          <text class="stat-label">全部订单</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{stats.completed_orders}}</text>
+          <text class="stat-label">已完成</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{stats.total_spent || '0.00'}}</text>
+          <text class="stat-label">累计消费</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单快捷入口 -->
+  <view class="order-shortcuts card">
+    <view class="section-title">我的订单</view>
+    <view class="shortcut-grid">
+      <view class="shortcut-item" data-status="paid" bindtap="goToOrders">
+        <image src="https://img.icons8.com/color/60/time.png" mode="aspectFit" />
+        <text>待制作</text>
+      </view>
+      <view class="shortcut-item" data-status="making" bindtap="goToOrders">
+        <image src="https://img.icons8.com/color/60/coffee-maker.png" mode="aspectFit" />
+        <text>制作中</text>
+      </view>
+      <view class="shortcut-item" data-status="ready" bindtap="goToOrders">
+        <image src="https://img.icons8.com/color/60/food-and-wine.png" mode="aspectFit" />
+        <text>待取餐</text>
+      </view>
+      <view class="shortcut-item" data-status="completed" bindtap="goToOrders">
+        <image src="https://img.icons8.com/color/60/checkmark.png" mode="aspectFit" />
+        <text>已完成</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-list card">
+    <view class="menu-item" wx:for="{{menuList}}" wx:key="title" data-action="{{item.action}}" bindtap="handleMenuClick">
+      <view class="menu-left">
+        <image class="menu-icon" src="{{item.icon}}" mode="aspectFit" />
+        <text class="menu-title">{{item.title}}</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-btn" wx:if="{{isLogin}}" bindtap="handleLogout">
+    退出登录
+  </view>
+
+  <!-- 底部间距 -->
+  <view class="bottom-space"></view>
+</view>

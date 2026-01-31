@@ -1,0 +1,80 @@
+<!-- 商品详情页面 -->
+<view class="product-page" wx:if="{{product}}">
+  <!-- 商品图片 -->
+  <view class="product-image-wrapper">
+    <image class="product-image" src="{{product.image || 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&h=600&fit=crop'}}" mode="aspectFill" />
+  </view>
+
+  <!-- 商品信息 -->
+  <view class="product-info card">
+    <view class="product-header">
+      <text class="product-name">{{product.name}}</text>
+      <text class="product-sales">月销 {{product.sales || 0}}</text>
+    </view>
+    <text class="product-price">¥{{product.price}}</text>
+    <text class="product-desc">{{product.description}}</text>
+  </view>
+
+  <!-- 规格选择 -->
+  <view class="specs-section card" wx:if="{{sizeOptions.length > 0 || temperatureOptions.length > 0}}">
+    <!-- 杯型选择 -->
+    <view class="spec-group" wx:if="{{sizeOptions.length > 0}}">
+      <text class="spec-label">杯型</text>
+      <view class="spec-options">
+        <view 
+          class="spec-option {{selectedSpecs.size === item ? 'active' : ''}}" 
+          wx:for="{{sizeOptions}}" 
+          wx:key="*this"
+          data-type="size"
+          data-value="{{item}}"
+          bindtap="selectSpec"
+        >
+          {{item}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 温度选择 -->
+    <view class="spec-group" wx:if="{{temperatureOptions.length > 0}}">
+      <text class="spec-label">温度</text>
+      <view class="spec-options">
+        <view 
+          class="spec-option {{selectedSpecs.temperature === item ? 'active' : ''}}" 
+          wx:for="{{temperatureOptions}}" 
+          wx:key="*this"
+          data-type="temperature"
+          data-value="{{item}}"
+          bindtap="selectSpec"
+        >
+          {{item}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 数量选择 -->
+  <view class="quantity-section card">
+    <text class="quantity-label">数量</text>
+    <view class="quantity-control">
+      <view class="qty-btn {{quantity <= 1 ? 'disabled' : ''}}" bindtap="decreaseQuantity">-</view>
+      <text class="qty-num">{{quantity}}</text>
+      <view class="qty-btn" bindtap="increaseQuantity">+</view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="action-bar">
+    <view class="cart-btn" bindtap="addToCart">
+      <image src="https://img.icons8.com/color/48/shopping-cart.png" mode="aspectFit" />
+      <text>加入购物车</text>
+    </view>
+    <view class="buy-btn" bindtap="buyNow">
+      <text>立即购买</text>
+    </view>
+  </view>
+</view>
+
+<!-- 加载状态 -->
+<view class="loading" wx:if="{{loading}}">
+  <text>加载中...</text>
+</view>
