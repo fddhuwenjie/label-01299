@@ -11,6 +11,9 @@ Page({
     hotProducts: [],
     newProducts: [],
     loading: true,
+    // 购物车
+    cartCount: 0,
+    cartTotal: '0.00',
     // 门店列表
     stores: [
       { id: 1, name: 'COFFEE HOUSE 国贸店', address: '北京市朝阳区建国门外大街1号国贸商城B1层', distance: '500m' },
@@ -30,6 +33,15 @@ Page({
     if (typeof this.getTabBar === 'function' && this.getTabBar()) {
       this.getTabBar().setData({ selected: 0 });
     }
+    // 更新购物车数据
+    this.updateCart();
+  },
+
+  // 更新购物车数据
+  updateCart() {
+    const cartCount = app.getCartCount();
+    const cartTotal = app.getCartTotal();
+    this.setData({ cartCount, cartTotal });
   },
 
   // 显示门店选择弹窗
@@ -129,6 +141,7 @@ Page({
     }
     
     app.addToCart(product, defaultSpecs, 1);
+    this.updateCart();
     
     wx.showToast({
       title: '已加入购物车',

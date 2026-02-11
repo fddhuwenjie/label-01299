@@ -164,9 +164,13 @@ Page({
           wx.removeStorageSync('token');
           wx.removeStorageSync('userInfo');
           
+          // 清空购物车
+          app.clearCart();
+          
           this.setData({
             isLogin: false,
             userInfo: null,
+            avatarUrl: this.data.defaultAvatar,
             stats: {
               total_orders: 0,
               completed_orders: 0,

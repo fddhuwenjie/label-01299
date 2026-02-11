@@ -40,7 +40,7 @@ services:
       JWT_SECRET: coffee-shop-secret-key-2024
       BASE_URL: http://localhost:8081
     ports:
-      - "3000:3000"
+      - "3001:3000"
     volumes:
       - uploads_data:/app/uploads
     depends_on:

@@ -68,7 +68,7 @@
         <text class="cart-title">购物车</text>
         <text class="cart-clear" bindtap="clearCart">清空</text>
       </view>
-      <scroll-view class="cart-list" scroll-y>
+      <scroll-view class="cart-list" scroll-y enhanced show-scrollbar="{{false}}">
         <view class="cart-item" wx:for="{{cart}}" wx:key="index">
           <image class="item-image" src="{{item.product.image || 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=240&h=240&fit=crop'}}" mode="aspectFill" />
           <view class="item-info">

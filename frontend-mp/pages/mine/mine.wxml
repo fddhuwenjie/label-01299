@@ -6,18 +6,33 @@
     <view class="user-content">
       <!-- 已登录 -->
       <block wx:if="{{isLogin}}">
-        <view class="user-info" bindtap="getUserProfile">
+        <view class="user-info">
           <image class="avatar" src="{{avatarUrl}}" mode="aspectFill" binderror="onAvatarError" />
           <view class="user-detail">
             <text class="nickname">{{userInfo.nickname || '咖啡爱好者'}}</text>
             <text class="phone" wx:if="{{userInfo.phone}}">{{userInfo.phone}}</text>
           </view>
         </view>
+        <!-- 统计数据 -->
+        <view class="stats-row">
+          <view class="stat-item">
+            <text class="stat-value">{{stats.total_orders || 0}}</text>
+            <text class="stat-label">全部订单</text>
+          </view>
+          <view class="stat-item">
+            <text class="stat-value">{{stats.completed_orders || 0}}</text>
+            <text class="stat-label">已完成</text>
+          </view>
+          <view class="stat-item">
+            <text class="stat-value">{{stats.total_spent || '0.00'}}</text>
+            <text class="stat-label">累计消费</text>
+          </view>
+        </view>
       </block>
       <!-- 未登录 -->
       <block wx:else>
         <view class="login-prompt" bindtap="handleLogin">
-          <view class="avatar default-avatar">
+          <view class="default-avatar">
             <text class="avatar-icon">☕</text>
           </view>
           <view class="user-detail">
@@ -26,57 +41,49 @@
           </view>
         </view>
       </block>
-
-      <!-- 统计数据 -->
-      <view class="stats-row" wx:if="{{isLogin}}">
-        <view class="stat-item">
-          <text class="stat-value">{{stats.total_orders}}</text>
-          <text class="stat-label">全部订单</text>
-        </view>
-        <view class="stat-item">
-          <text class="stat-value">{{stats.completed_orders}}</text>
-          <text class="stat-label">已完成</text>
-        </view>
-        <view class="stat-item">
-          <text class="stat-value">{{stats.total_spent || '0.00'}}</text>
-          <text class="stat-label">累计消费</text>
-        </view>
-      </view>
     </view>
   </view>
 
-  <!-- 订单快捷入口 -->
-  <view class="order-shortcuts card">
+  <!-- 订单快捷入口（仅登录后显示） -->
+  <view class="order-shortcuts card" wx:if="{{isLogin}}">
     <view class="section-title">我的订单</view>
     <view class="shortcut-grid">
       <view class="shortcut-item" data-status="paid" bindtap="goToOrders">
-        <image src="https://img.icons8.com/color/60/time.png" mode="aspectFit" />
+        <image src="https://img.icons8.com/color/56/time.png" mode="aspectFit" />
         <text>待制作</text>
       </view>
       <view class="shortcut-item" data-status="making" bindtap="goToOrders">
-        <image src="https://img.icons8.com/color/60/coffee-maker.png" mode="aspectFit" />
+        <image src="https://img.icons8.com/color/56/coffee-maker.png" mode="aspectFit" />
         <text>制作中</text>
       </view>
       <view class="shortcut-item" data-status="ready" bindtap="goToOrders">
-        <image src="https://img.icons8.com/color/60/food-and-wine.png" mode="aspectFit" />
+        <image src="https://img.icons8.com/color/56/food-and-wine.png" mode="aspectFit" />
         <text>待取餐</text>
       </view>
       <view class="shortcut-item" data-status="completed" bindtap="goToOrders">
-        <image src="https://img.icons8.com/color/60/checkmark.png" mode="aspectFit" />
+        <image src="https://img.icons8.com/color/56/checkmark.png" mode="aspectFit" />
         <text>已完成</text>
       </view>
     </view>
   </view>
 
-  <!-- 功能菜单 -->
-  <view class="menu-list card">
-    <view class="menu-item" wx:for="{{menuList}}" wx:key="title" data-action="{{item.action}}" bindtap="handleMenuClick">
+  <!-- 功能菜单（仅登录后显示） -->
+  <view class="menu-list card" wx:if="{{isLogin}}">
+    <view class="menu-item" bindtap="goToOrders">
       <view class="menu-left">
-        <image class="menu-icon" src="{{item.icon}}" mode="aspectFit" />
-        <text class="menu-title">{{item.title}}</text>
+        <image class="menu-icon" src="https://img.icons8.com/color/44/purchase-order.png" mode="aspectFit" />
+        <text class="menu-title">全部订单</text>
       </view>
       <text class="menu-arrow">›</text>
     </view>
+  </view>
+
+  <!-- 未登录提示 -->
+  <view class="login-tip card" wx:if="{{!isLogin}}">
+    <image src="https://img.icons8.com/color/96/coffee-to-go.png" mode="aspectFit" />
+    <text class="tip-title">登录后可查看订单</text>
+    <text class="tip-desc">享受更便捷的点单体验</text>
+    <view class="login-btn" bindtap="handleLogin">立即登录</view>
   </view>
 
   <!-- 退出登录 -->
