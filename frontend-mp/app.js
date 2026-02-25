@@ -6,8 +6,10 @@ App({
     cart: [],
     // 环境配置: development | staging | production
     env: 'development',
+    // 是否强制使用 Mock（仅开发调试用，默认 false）
+    forceMock: false,
     /**
-     * 微信认证 OpenAPI 配置（生产环境必填）
+     * 微信认证 OpenAPI 配置
      * 
      * 配置步骤：
      * 1. 登录微信公众平台 https://mp.weixin.qq.com
@@ -18,12 +20,20 @@ App({
      * 后端需要配置的环境变量：
      * - WX_APPID: 小程序 AppID
      * - WX_SECRET: 小程序 AppSecret
+     * - WX_TOKEN: 消息推送 Token（可选）
+     * - WX_ENCODING_AES_KEY: 消息加密密钥（可选）
      */
     wxAuthConfig: {
       appId: '',           // 小程序 AppID（前端可配置，用于某些场景）
       // appSecret 不应存储在前端，仅在服务端配置
       authServerUrl: '',   // 自定义认证服务地址（如有）
-      scope: 'snsapi_userinfo'  // 授权范围
+      scope: 'snsapi_userinfo',  // 授权范围
+      // 以下配置用于后端，前端仅作参考
+      // 后端环境变量配置示例：
+      // WX_APPID=wxxxxxxxxxxx
+      // WX_SECRET=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+      // WX_TOKEN=your_token（用于消息推送验证）
+      // WX_ENCODING_AES_KEY=your_aes_key（用于消息加解密）
     }
   },
 
@@ -76,21 +86,21 @@ App({
 
   // 判断是否使用 Mock 数据
   useMock() {
-    // 开发环境也使用真实后端数据，仅在后端不可用时手动开启
-    return false;
+    // 仅在 forceMock 为 true 时使用 Mock（用于后端不可用时的调试）
+    return this.globalData.forceMock === true;
   },
 
   // 登录
   login() {
     return new Promise((resolve, reject) => {
-      // 开发环境使用 Mock 登录
-      if (this.globalData.env === 'development') {
-        console.log('[App] 开发环境，使用 Mock 登录');
+      // 仅在强制 Mock 模式下使用 Mock 登录
+      if (this.useMock()) {
+        console.log('[App] 强制 Mock 模式，使用 Mock 登录');
         this.mockLogin().then(resolve).catch(reject);
         return;
       }
       
-      // 生产环境使用真实微信登录
+      // 所有环境默认使用真实微信登录（后端处理 code 换取 openid）
       this.wxLogin().then(resolve).catch(reject);
     });
   },

@@ -230,7 +230,8 @@
   bottom: 200rpx;
   left: 0;
   right: 0;
-  max-height: 60vh;
+  max-height: 50vh;
+  height: 50vh;
   background-color: #fff;
   border-radius: 24rpx 24rpx 0 0;
   transform: translateY(100%);
@@ -265,8 +266,10 @@
 }
 
 .cart-list {
-  height: calc(60vh - 120rpx);
-  padding: 0 30rpx 60rpx;
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 30rpx;
+  padding-bottom: 30rpx;
   box-sizing: border-box;
 }
 
