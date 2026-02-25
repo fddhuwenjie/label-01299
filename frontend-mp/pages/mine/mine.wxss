@@ -171,6 +171,11 @@
   margin-bottom: 12rpx;
 }
 
+.shortcut-item .shortcut-icon {
+  font-size: 48rpx;
+  margin-bottom: 12rpx;
+}
+
 .shortcut-item text {
   font-size: 24rpx;
   color: #666;
@@ -201,6 +206,11 @@
 .menu-icon {
   width: 44rpx;
   height: 44rpx;
+  margin-right: 20rpx;
+}
+
+.menu-icon-emoji {
+  font-size: 36rpx;
   margin-right: 20rpx;
 }
 
@@ -246,6 +256,11 @@
   height: 120rpx;
   margin-bottom: 24rpx;
   opacity: 0.8;
+}
+
+.login-tip .tip-icon {
+  font-size: 80rpx;
+  margin-bottom: 24rpx;
 }
 
 .tip-title {

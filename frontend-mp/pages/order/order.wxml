@@ -35,7 +35,7 @@
     
     <!-- 空状态 -->
     <view class="empty-state" wx:if="{{products.length === 0 && !loading}}">
-      <image src="https://img.icons8.com/color/200/nothing-found.png" mode="aspectFit" />
+      <text class="empty-icon">📭</text>
       <text>暂无商品</text>
     </view>
     
@@ -47,7 +47,7 @@
   <view class="cart-bar">
     <view class="cart-info" bindtap="toggleCart">
       <view class="cart-icon-wrapper">
-        <image class="cart-icon" src="https://img.icons8.com/color/96/shopping-cart.png" mode="aspectFit" />
+        <text class="cart-icon-emoji">🛒</text>
         <text class="cart-badge" wx:if="{{cartCount > 0}}">{{cartCount}}</text>
       </view>
       <view class="cart-price" wx:if="{{cartCount > 0}}">

@@ -49,19 +49,19 @@
     <view class="section-title">我的订单</view>
     <view class="shortcut-grid">
       <view class="shortcut-item" data-status="paid" bindtap="goToOrders">
-        <image src="https://img.icons8.com/color/56/time.png" mode="aspectFit" />
+        <text class="shortcut-icon">⏳</text>
         <text>待制作</text>
       </view>
       <view class="shortcut-item" data-status="making" bindtap="goToOrders">
-        <image src="https://img.icons8.com/color/56/coffee-maker.png" mode="aspectFit" />
+        <text class="shortcut-icon">☕</text>
         <text>制作中</text>
       </view>
       <view class="shortcut-item" data-status="ready" bindtap="goToOrders">
-        <image src="https://img.icons8.com/color/56/food-and-wine.png" mode="aspectFit" />
+        <text class="shortcut-icon">🔔</text>
         <text>待取餐</text>
       </view>
       <view class="shortcut-item" data-status="completed" bindtap="goToOrders">
-        <image src="https://img.icons8.com/color/56/checkmark.png" mode="aspectFit" />
+        <text class="shortcut-icon">✅</text>
         <text>已完成</text>
       </view>
     </view>
@@ -71,7 +71,7 @@
   <view class="menu-list card" wx:if="{{isLogin}}">
     <view class="menu-item" bindtap="goToOrders">
       <view class="menu-left">
-        <image class="menu-icon" src="https://img.icons8.com/color/44/purchase-order.png" mode="aspectFit" />
+        <text class="menu-icon-emoji">📋</text>
         <text class="menu-title">全部订单</text>
       </view>
       <text class="menu-arrow">›</text>
@@ -80,7 +80,7 @@
 
   <!-- 未登录提示 -->
   <view class="login-tip card" wx:if="{{!isLogin}}">
-    <image src="https://img.icons8.com/color/96/coffee-to-go.png" mode="aspectFit" />
+    <text class="tip-icon">☕</text>
     <text class="tip-title">登录后可查看订单</text>
     <text class="tip-desc">享受更便捷的点单体验</text>
     <view class="login-btn" bindtap="handleLogin">立即登录</view>

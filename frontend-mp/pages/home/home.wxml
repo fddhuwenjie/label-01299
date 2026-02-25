@@ -3,7 +3,7 @@
   <!-- 门店信息 -->
   <view class="store-bar" bindtap="selectStore">
     <view class="store-info">
-      <image class="store-icon" src="https://img.icons8.com/color/48/marker.png" mode="aspectFit" />
+      <view class="store-icon-text">📍</view>
       <view class="store-detail">
         <text class="store-name">{{currentStore.name}}</text>
         <text class="store-address">{{currentStore.address}}</text>
@@ -25,7 +25,7 @@
     <view class="category-grid">
       <view class="category-item" wx:for="{{categories}}" wx:key="id" bindtap="goToCategory" data-id="{{item.id}}">
         <view class="category-icon">
-          <image src="{{item.icon || 'https://img.icons8.com/color/96/coffee-beans.png'}}" mode="aspectFit" />
+          <image src="{{item.icon || 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=96&h=96&fit=crop'}}" mode="aspectFill" />
         </view>
         <text class="category-name">{{item.name}}</text>
       </view>
@@ -35,7 +35,7 @@
   <!-- 快捷点单入口 -->
   <view class="quick-order card" bindtap="goToOrder">
     <view class="quick-order-content">
-      <image class="quick-order-icon" src="https://img.icons8.com/color/96/coffee-to-go.png" mode="aspectFit" />
+      <view class="quick-order-icon-text">☕</view>
       <view class="quick-order-text">
         <text class="quick-order-title">立即点单</text>
         <text class="quick-order-desc">精选好咖啡，醇香每一杯</text>
@@ -92,7 +92,7 @@
   <!-- 悬浮购物车 -->
   <view class="float-cart {{cartCount > 0 ? 'show' : ''}}" bindtap="goToOrder">
     <view class="float-cart-icon">
-      <image src="https://img.icons8.com/color/96/shopping-cart.png" mode="aspectFit" />
+      <text class="cart-emoji">🛒</text>
       <text class="float-cart-badge">{{cartCount}}</text>
     </view>
     <view class="float-cart-info">
@@ -115,7 +115,7 @@
               bindtap="chooseStore"
               data-store="{{item}}">
           <view class="store-item-left">
-            <image class="store-item-icon" src="https://img.icons8.com/color/48/marker.png" mode="aspectFit" />
+            <view class="store-item-icon-text">📍</view>
             <view class="store-item-info">
               <text class="store-item-name">{{item.name}}</text>
               <text class="store-item-address">{{item.address}}</text>

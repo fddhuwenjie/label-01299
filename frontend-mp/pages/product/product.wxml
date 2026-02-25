@@ -65,7 +65,7 @@
   <!-- 底部操作栏 -->
   <view class="action-bar">
     <view class="cart-btn" bindtap="addToCart">
-      <image src="https://img.icons8.com/color/48/shopping-cart.png" mode="aspectFit" />
+      <text class="cart-btn-icon">🛒</text>
       <text>加入购物车</text>
     </view>
     <view class="buy-btn" bindtap="buyNow">

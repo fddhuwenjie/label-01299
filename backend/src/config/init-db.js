@@ -23,7 +23,7 @@ async function initDatabase() {
         openid VARCHAR(100) UNIQUE,
         phone VARCHAR(20),
         nickname VARCHAR(100) DEFAULT '咖啡爱好者',
-        avatar VARCHAR(500) DEFAULT 'https://img.icons8.com/color/140/user-male-circle.png',
+        avatar VARCHAR(500) DEFAULT 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=140&h=140&fit=crop',
         password VARCHAR(255),
         role ENUM('user', 'admin') DEFAULT 'user',
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -101,10 +101,10 @@ async function initDatabase() {
       // 插入默认分类
       await connection.query(`
         INSERT INTO categories (name, icon, sort_order) VALUES
-        ('经典咖啡', 'https://img.icons8.com/color/96/coffee-to-go.png', 1),
-        ('特调饮品', 'https://img.icons8.com/color/96/iced-coffee.png', 2),
-        ('轻食简餐', 'https://img.icons8.com/color/96/croissant.png', 3),
-        ('甜点蛋糕', 'https://img.icons8.com/color/96/cake.png', 4)
+        ('经典咖啡', 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=96&h=96&fit=crop', 1),
+        ('特调饮品', 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=96&h=96&fit=crop', 2),
+        ('轻食简餐', 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=96&h=96&fit=crop', 3),
+        ('甜点蛋糕', 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=96&h=96&fit=crop', 4)
       `);
 
       // 插入默认商品

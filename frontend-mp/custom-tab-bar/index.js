@@ -6,26 +6,22 @@ Component({
     list: [
       {
         pagePath: "/pages/home/home",
-        icon: "https://img.icons8.com/material-outlined/48/999999/home--v2.png",
-        selectedIcon: "https://img.icons8.com/material/48/8B4513/home--v2.png",
+        icon: "🏠",
         text: "首页"
       },
       {
         pagePath: "/pages/order/order",
-        icon: "https://img.icons8.com/material-outlined/48/999999/coffee-to-go.png",
-        selectedIcon: "https://img.icons8.com/material/48/8B4513/coffee-to-go.png",
+        icon: "☕",
         text: "点单"
       },
       {
         pagePath: "/pages/orders/orders",
-        icon: "https://img.icons8.com/material-outlined/48/999999/receipt-approved.png",
-        selectedIcon: "https://img.icons8.com/material/48/8B4513/receipt-approved.png",
+        icon: "📋",
         text: "订单"
       },
       {
         pagePath: "/pages/mine/mine",
-        icon: "https://img.icons8.com/material-outlined/48/999999/user.png",
-        selectedIcon: "https://img.icons8.com/material/48/8B4513/user.png",
+        icon: "👤",
         text: "我的"
       }
     ]

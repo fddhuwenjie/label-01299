@@ -66,7 +66,7 @@
 
     <!-- 空状态 -->
     <view class="empty-state" wx:if="{{orders.length === 0 && !loading}}">
-      <image src="https://img.icons8.com/color/200/purchase-order.png" mode="aspectFit" />
+      <text class="empty-icon">📋</text>
       <text>暂无订单</text>
     </view>
 

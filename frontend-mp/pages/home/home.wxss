@@ -27,6 +27,11 @@
   margin-right: 16rpx;
 }
 
+.store-icon-text {
+  font-size: 40rpx;
+  margin-right: 16rpx;
+}
+
 .store-detail {
   display: flex;
   flex-direction: column;
@@ -93,11 +98,12 @@
   align-items: center;
   justify-content: center;
   margin-bottom: 16rpx;
+  overflow: hidden;
 }
 
 .category-icon image {
-  width: 60rpx;
-  height: 60rpx;
+  width: 100%;
+  height: 100%;
 }
 
 .category-name {
@@ -124,6 +130,11 @@
 .quick-order-icon {
   width: 80rpx;
   height: 80rpx;
+  margin-right: 24rpx;
+}
+
+.quick-order-icon-text {
+  font-size: 60rpx;
   margin-right: 24rpx;
 }
 
@@ -310,11 +321,18 @@
   width: 56rpx;
   height: 56rpx;
   margin-right: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .float-cart-icon image {
   width: 100%;
   height: 100%;
+}
+
+.cart-emoji {
+  font-size: 44rpx;
 }
 
 .float-cart-badge {
@@ -440,6 +458,12 @@
 .store-item-icon {
   width: 48rpx;
   height: 48rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.store-item-icon-text {
+  font-size: 36rpx;
   margin-right: 20rpx;
   flex-shrink: 0;
 }

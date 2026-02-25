@@ -10,7 +10,7 @@ Page({
       total_spent: 0
     },
     menuList: [
-      { icon: 'https://img.icons8.com/color/44/purchase-order.png', title: '全部订单', action: 'orders' }
+      { icon: '📋', title: '全部订单', action: 'orders' }
     ],
     // 默认头像
     defaultAvatar: 'https://ui-avatars.com/api/?name=Coffee&background=8B4513&color=fff&size=140',

@@ -237,6 +237,12 @@
   opacity: 0.6;
 }
 
+.empty-state .empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 30rpx;
+  opacity: 0.6;
+}
+
 .empty-state text {
   color: #999;
   font-size: 28rpx;

@@ -286,10 +286,10 @@ App({
       return {
         code: 0,
         data: [
-          { id: 1, name: '经典咖啡', icon: 'https://img.icons8.com/color/96/coffee-beans.png' },
-          { id: 2, name: '特调饮品', icon: 'https://img.icons8.com/color/96/iced-coffee.png' },
-          { id: 3, name: '茶饮系列', icon: 'https://img.icons8.com/color/96/green-tea.png' },
-          { id: 4, name: '甜点小食', icon: 'https://img.icons8.com/color/96/cake.png' }
+          { id: 1, name: '经典咖啡', icon: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=96&h=96&fit=crop' },
+          { id: 2, name: '特调饮品', icon: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=96&h=96&fit=crop' },
+          { id: 3, name: '茶饮系列', icon: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=96&h=96&fit=crop' },
+          { id: 4, name: '甜点小食', icon: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=96&h=96&fit=crop' }
         ]
       };
     }
@@ -316,7 +316,7 @@ App({
         code: 0,
         data: [
           { 
-            id: 1, name: '经典咖啡', icon: 'https://img.icons8.com/color/96/coffee-beans.png',
+            id: 1, name: '经典咖啡', icon: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=96&h=96&fit=crop',
             products: [
               { id: 1, name: '美式咖啡', price: 22, description: '经典美式，醇香浓郁', image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=240&h=240&fit=crop', specs: '{"size":["中杯","大杯"],"temperature":["热","冰"]}' },
               { id: 2, name: '拿铁咖啡', price: 28, description: '丝滑拿铁，奶香四溢', image: 'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=240&h=240&fit=crop', specs: '{"size":["中杯","大杯"],"temperature":["热","冰"]}' },
@@ -324,20 +324,20 @@ App({
             ]
           },
           { 
-            id: 2, name: '特调饮品', icon: 'https://img.icons8.com/color/96/iced-coffee.png',
+            id: 2, name: '特调饮品', icon: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=96&h=96&fit=crop',
             products: [
               { id: 4, name: '摩卡咖啡', price: 32, description: '巧克力与咖啡的完美融合', image: 'https://images.unsplash.com/photo-1485808191679-5f86510681a2?w=240&h=240&fit=crop', specs: '{"size":["中杯","大杯"],"temperature":["热","冰"]}' },
               { id: 5, name: '焦糖玛奇朵', price: 35, description: '焦糖与咖啡的甜蜜邂逅', image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=240&h=240&fit=crop', specs: '{"size":["中杯","大杯"],"temperature":["热","冰"]}' }
             ]
           },
           { 
-            id: 3, name: '茶饮系列', icon: 'https://img.icons8.com/color/96/green-tea.png',
+            id: 3, name: '茶饮系列', icon: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=96&h=96&fit=crop',
             products: [
               { id: 6, name: '伯爵红茶', price: 18, description: '经典伯爵，茶香悠长', image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=240&h=240&fit=crop', specs: '{"size":["中杯","大杯"],"temperature":["热","冰"]}' }
             ]
           },
           { 
-            id: 4, name: '甜点小食', icon: 'https://img.icons8.com/color/96/cake.png',
+            id: 4, name: '甜点小食', icon: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=96&h=96&fit=crop',
             products: [
               { id: 7, name: '提拉米苏', price: 28, description: '意式经典，入口即化', image: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=240&h=240&fit=crop', specs: '{}' }
             ]

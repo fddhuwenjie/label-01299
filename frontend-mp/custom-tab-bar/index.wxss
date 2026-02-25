@@ -26,6 +26,11 @@
   margin-bottom: 6rpx;
 }
 
+.tab-icon-emoji {
+  font-size: 44rpx;
+  margin-bottom: 6rpx;
+}
+
 .tab-text {
   font-size: 22rpx;
   line-height: 1;
