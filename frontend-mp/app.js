@@ -294,8 +294,23 @@ App({
       };
     }
     
+    // 商品详情（必须在商品列表之前匹配）
+    if (url.match(/^\/products\/\d+$/)) {
+      const id = parseInt(url.split('/').pop());
+      const products = {
+        1: { id: 1, name: '美式咖啡', price: 22, description: '经典美式，醇香浓郁，选用优质阿拉比卡咖啡豆', image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=480&h=480&fit=crop', specs: '{"size":["中杯","大杯"],"temperature":["热","冰"]}' },
+        2: { id: 2, name: '拿铁咖啡', price: 28, description: '丝滑拿铁，奶香四溢，牛奶与咖啡的完美比例', image: 'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=480&h=480&fit=crop', specs: '{"size":["中杯","大杯"],"temperature":["热","冰"]}' },
+        3: { id: 3, name: '卡布奇诺', price: 30, description: '绵密奶泡，层次分明', image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=480&h=480&fit=crop', specs: '{"size":["中杯","大杯"],"temperature":["热"]}' },
+        4: { id: 4, name: '摩卡咖啡', price: 32, description: '巧克力与咖啡的完美融合', image: 'https://images.unsplash.com/photo-1485808191679-5f86510681a2?w=480&h=480&fit=crop', specs: '{"size":["中杯","大杯"],"temperature":["热","冰"]}' },
+        5: { id: 5, name: '焦糖玛奇朵', price: 35, description: '焦糖与咖啡的甜蜜邂逅', image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=480&h=480&fit=crop', specs: '{"size":["中杯","大杯"],"temperature":["热","冰"]}' },
+        6: { id: 6, name: '伯爵红茶', price: 18, description: '经典伯爵，茶香悠长', image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=480&h=480&fit=crop', specs: '{"size":["中杯","大杯"],"temperature":["热","冰"]}' },
+        7: { id: 7, name: '提拉米苏', price: 28, description: '意式经典，入口即化', image: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=480&h=480&fit=crop', specs: '{}' }
+      };
+      return { code: 0, data: products[id] || products[1] };
+    }
+    
     // 商品列表
-    if (url.startsWith('/products')) {
+    if (url === '/products' || url.startsWith('/products?')) {
       return {
         code: 0,
         data: {
@@ -344,21 +359,6 @@ App({
           }
         ]
       };
-    }
-    
-    // 商品详情
-    if (url.match(/^\/products\/\d+$/)) {
-      const id = parseInt(url.split('/').pop());
-      const products = {
-        1: { id: 1, name: '美式咖啡', price: 22, description: '经典美式，醇香浓郁，选用优质阿拉比卡咖啡豆', image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=480&h=480&fit=crop', specs: '{"size":["中杯","大杯"],"temperature":["热","冰"]}' },
-        2: { id: 2, name: '拿铁咖啡', price: 28, description: '丝滑拿铁，奶香四溢，牛奶与咖啡的完美比例', image: 'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=480&h=480&fit=crop', specs: '{"size":["中杯","大杯"],"temperature":["热","冰"]}' },
-        3: { id: 3, name: '卡布奇诺', price: 30, description: '绵密奶泡，层次分明', image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=480&h=480&fit=crop', specs: '{"size":["中杯","大杯"],"temperature":["热"]}' },
-        4: { id: 4, name: '摩卡咖啡', price: 32, description: '巧克力与咖啡的完美融合', image: 'https://images.unsplash.com/photo-1485808191679-5f86510681a2?w=480&h=480&fit=crop', specs: '{"size":["中杯","大杯"],"temperature":["热","冰"]}' },
-        5: { id: 5, name: '焦糖玛奇朵', price: 35, description: '焦糖与咖啡的甜蜜邂逅', image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=480&h=480&fit=crop', specs: '{"size":["中杯","大杯"],"temperature":["热","冰"]}' },
-        6: { id: 6, name: '伯爵红茶', price: 18, description: '经典伯爵，茶香悠长', image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=480&h=480&fit=crop', specs: '{"size":["中杯","大杯"],"temperature":["热","冰"]}' },
-        7: { id: 7, name: '提拉米苏', price: 28, description: '意式经典，入口即化', image: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=480&h=480&fit=crop', specs: '{}' }
-      };
-      return { code: 0, data: products[id] || products[1] };
     }
     
     // 创建订单
