@@ -363,13 +363,15 @@ App({
     
     // 创建订单
     if (url === '/orders' && method === 'POST') {
+      // 根据购物车计算实际金额
+      const totalAmount = this.getCartTotal();
       return {
         code: 0,
         data: {
           id: Date.now(),
           pickup_code: String(Math.floor(1000 + Math.random() * 9000)),
           status: 'pending',
-          total_amount: '88.00',
+          total_amount: totalAmount,
           created_at: new Date().toISOString()
         }
       };
