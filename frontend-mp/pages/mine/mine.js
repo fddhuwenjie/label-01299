@@ -87,6 +87,30 @@ Page({
 
   // 登录
   async handleLogin() {
+    // 判断是否是模拟登录模式
+    const isMockMode = app.useMock();
+    
+    if (isMockMode) {
+      // 模拟登录模式，先提示用户
+      wx.showModal({
+        title: '开发模式',
+        content: '当前为模拟登录模式，用于开发调试。\n\n如需使用真实微信登录，请在 app.js 中设置：\nuseMockMode: false',
+        confirmText: '继续登录',
+        cancelText: '取消',
+        success: async (res) => {
+          if (res.confirm) {
+            await this.doLogin();
+          }
+        }
+      });
+    } else {
+      // 真实微信登录
+      await this.doLogin();
+    }
+  },
+
+  // 执行登录
+  async doLogin() {
     wx.showLoading({ title: '登录中...' });
     
     try {

@@ -101,15 +101,16 @@ Page({
   async addToCart(e) {
     // 检查登录状态
     if (!app.globalData.token) {
-      try {
-        await app.login();
-      } catch (error) {
-        wx.showToast({
-          title: '请先登录',
-          icon: 'none'
+      wx.showToast({
+        title: '请先登录',
+        icon: 'none'
+      });
+      setTimeout(() => {
+        wx.switchTab({
+          url: '/pages/mine/mine'
         });
-        return;
-      }
+      }, 1000);
+      return;
     }
     
     const { product } = e.currentTarget.dataset;
