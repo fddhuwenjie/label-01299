@@ -98,7 +98,20 @@ Page({
   },
 
   // 添加到购物车（使用默认规格）
-  addToCart(e) {
+  async addToCart(e) {
+    // 检查登录状态
+    if (!app.globalData.token) {
+      try {
+        await app.login();
+      } catch (error) {
+        wx.showToast({
+          title: '请先登录',
+          icon: 'none'
+        });
+        return;
+      }
+    }
+    
     const { product } = e.currentTarget.dataset;
     const defaultSpecs = {};
     

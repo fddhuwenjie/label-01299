@@ -84,7 +84,20 @@ Page({
   },
 
   // 加入购物车
-  addToCart() {
+  async addToCart() {
+    // 检查登录状态
+    if (!app.globalData.token) {
+      try {
+        await app.login();
+      } catch (error) {
+        wx.showToast({
+          title: '请先登录',
+          icon: 'none'
+        });
+        return;
+      }
+    }
+    
     const { product, selectedSpecs, quantity } = this.data;
     
     app.addToCart(product, selectedSpecs, quantity);
@@ -96,7 +109,20 @@ Page({
   },
 
   // 立即购买
-  buyNow() {
+  async buyNow() {
+    // 检查登录状态
+    if (!app.globalData.token) {
+      try {
+        await app.login();
+      } catch (error) {
+        wx.showToast({
+          title: '请先登录',
+          icon: 'none'
+        });
+        return;
+      }
+    }
+    
     const { product, selectedSpecs, quantity } = this.data;
     
     app.addToCart(product, selectedSpecs, quantity);

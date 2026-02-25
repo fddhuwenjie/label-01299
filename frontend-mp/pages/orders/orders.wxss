@@ -79,7 +79,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  line-height: 1;
+  line-height: 0rpx;
   height: 48rpx;
   box-sizing: border-box;
 }

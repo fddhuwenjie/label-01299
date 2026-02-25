@@ -109,7 +109,21 @@ App({
       // 根据 useMockMode 决定使用模拟登录还是真实微信登录
       if (this.useMock()) {
         console.log('[App] Mock 模式，使用模拟登录');
-        this.mockLogin().then(resolve).catch(reject);
+        // 提示用户当前是模拟登录
+        wx.showModal({
+          title: '开发模式',
+          content: '当前为模拟登录模式，用于开发调试。\n\n如需使用真实微信登录，请在 app.js 中设置 useMockMode: false',
+          confirmText: '继续登录',
+          cancelText: '取消',
+          success: (res) => {
+            if (res.confirm) {
+              this.mockLogin().then(resolve).catch(reject);
+            } else {
+              reject(new Error('用户取消登录'));
+            }
+          },
+          fail: reject
+        });
         return;
       }
       

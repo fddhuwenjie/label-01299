@@ -125,7 +125,20 @@ Page({
   },
 
   // 快速加入购物车
-  quickAdd(e) {
+  async quickAdd(e) {
+    // 检查登录状态
+    if (!app.globalData.token) {
+      try {
+        await app.login();
+      } catch (error) {
+        wx.showToast({
+          title: '请先登录',
+          icon: 'none'
+        });
+        return;
+      }
+    }
+    
     const { product } = e.currentTarget.dataset;
     const defaultSpecs = {};
     
