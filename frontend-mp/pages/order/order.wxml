@@ -76,14 +76,12 @@
             <text class="item-specs" wx:if="{{item.specs && (item.specs.size || item.specs.temperature)}}">
               {{item.specs.size || ''}}{{item.specs.size && item.specs.temperature ? ' / ' : ''}}{{item.specs.temperature || ''}}
             </text>
-            <view class="item-bottom">
-              <text class="item-price">¥{{item.product.price}}</text>
-              <view class="quantity-control">
-                <view class="qty-btn" data-index="{{index}}" bindtap="decreaseQuantity">-</view>
-                <text class="qty-num">{{item.quantity}}</text>
-                <view class="qty-btn" data-index="{{index}}" bindtap="increaseQuantity">+</view>
-              </view>
-            </view>
+            <text class="item-price">{{item.product.price}}</text>
+          </view>
+          <view class="quantity-control">
+            <view class="qty-btn" data-index="{{index}}" bindtap="decreaseQuantity">-</view>
+            <text class="qty-num">{{item.quantity}}</text>
+            <view class="qty-btn" data-index="{{index}}" bindtap="increaseQuantity">+</view>
           </view>
         </view>
       </scroll-view>
