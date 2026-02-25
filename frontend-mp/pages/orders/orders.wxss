@@ -76,6 +76,10 @@
   font-weight: bold;
   padding: 6rpx 16rpx;
   border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.2;
 }
 
 .status-pending { color: #E74C3C; background: rgba(231, 76, 60, 0.1); }

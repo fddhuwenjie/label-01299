@@ -109,6 +109,29 @@ Page({
     });
   },
 
+  // 支付订单
+  async payOrder(e) {
+    const { order } = e.currentTarget.dataset;
+    
+    try {
+      await app.pay(order.id, order.total_amount);
+      
+      wx.showToast({
+        title: '支付成功',
+        icon: 'success'
+      });
+      
+      this.loadOrders(true);
+    } catch (error) {
+      if (error.message !== '用户取消支付') {
+        wx.showToast({
+          title: error.message || '支付失败',
+          icon: 'none'
+        });
+      }
+    }
+  },
+
   // 取消订单
   cancelOrder(e) {
     const { id } = e.currentTarget.dataset;

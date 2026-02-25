@@ -56,6 +56,8 @@
           <text class="total-price">实付：<text class="price">¥{{item.total_amount}}</text></text>
         </view>
         <view class="order-actions" catchtap="stopPropagation">
+          <view class="action-btn primary" wx:if="{{item.status === 'pending'}}" catchtap="payOrder" data-order="{{item}}">去支付</view>
+          <view class="action-btn outline" wx:if="{{item.status === 'pending'}}" catchtap="cancelOrder" data-id="{{item.id}}">取消订单</view>
           <view class="action-btn outline" wx:if="{{item.status === 'paid'}}" catchtap="cancelOrder" data-id="{{item.id}}">取消订单</view>
           <view class="action-btn primary" wx:if="{{item.status === 'completed'}}" catchtap="reorder" data-order="{{item}}">再来一单</view>
         </view>

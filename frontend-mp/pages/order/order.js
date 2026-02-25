@@ -218,22 +218,45 @@ Page({
       
       wx.hideLoading();
       
-      // 清空购物车
-      app.clearCart();
-      this.updateCart();
-      this.setData({ showCart: false });
+      const orderId = res.data.id;
+      const totalAmount = res.data.total_amount;
       
-      // 跳转到订单详情
-      wx.showModal({
-        title: '下单成功',
-        content: `取餐码：${res.data.pickup_code}`,
-        showCancel: false,
-        success: () => {
-          wx.switchTab({
-            url: '/pages/orders/orders'
-          });
-        }
-      });
+      // 发起支付
+      try {
+        await app.pay(orderId, totalAmount);
+        
+        // 支付成功，清空购物车
+        app.clearCart();
+        this.updateCart();
+        this.setData({ showCart: false });
+        
+        // 跳转到订单列表
+        wx.showModal({
+          title: '支付成功',
+          content: `取餐码：${res.data.pickup_code}`,
+          showCancel: false,
+          success: () => {
+            wx.switchTab({
+              url: '/pages/orders/orders'
+            });
+          }
+        });
+      } catch (payError) {
+        // 支付失败或取消
+        wx.showModal({
+          title: '支付未完成',
+          content: payError.message || '订单已创建，请在订单列表中完成支付',
+          confirmText: '去支付',
+          cancelText: '稍后支付',
+          success: (modalRes) => {
+            if (modalRes.confirm) {
+              wx.switchTab({
+                url: '/pages/orders/orders'
+              });
+            }
+          }
+        });
+      }
     } catch (error) {
       wx.hideLoading();
       wx.showToast({

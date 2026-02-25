@@ -6,8 +6,10 @@ App({
     cart: [],
     // 环境配置: development | staging | production
     env: 'development',
-    // 是否强制使用 Mock（仅开发调试用，默认 false）
-    forceMock: false,
+    // 是否使用模拟模式（登录和支付）
+    // true: 使用模拟登录和模拟支付（开发调试用）
+    // false: 使用真实微信登录和微信支付
+    useMockMode: true,
     /**
      * 微信认证 OpenAPI 配置
      * 
@@ -22,18 +24,30 @@ App({
      * - WX_SECRET: 小程序 AppSecret
      * - WX_TOKEN: 消息推送 Token（可选）
      * - WX_ENCODING_AES_KEY: 消息加密密钥（可选）
+     * - WX_MCH_ID: 微信支付商户号（支付必填）
+     * - WX_MCH_KEY: 微信支付商户密钥（支付必填）
+     * - WX_NOTIFY_URL: 支付回调通知地址（支付必填）
      */
     wxAuthConfig: {
       appId: '',           // 小程序 AppID（前端可配置，用于某些场景）
       // appSecret 不应存储在前端，仅在服务端配置
       authServerUrl: '',   // 自定义认证服务地址（如有）
       scope: 'snsapi_userinfo',  // 授权范围
-      // 以下配置用于后端，前端仅作参考
-      // 后端环境变量配置示例：
-      // WX_APPID=wxxxxxxxxxxx
-      // WX_SECRET=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-      // WX_TOKEN=your_token（用于消息推送验证）
-      // WX_ENCODING_AES_KEY=your_aes_key（用于消息加解密）
+    },
+    /**
+     * 微信支付配置（生产环境必填）
+     * 
+     * 配置步骤：
+     * 1. 登录微信支付商户平台 https://pay.weixin.qq.com
+     * 2. 获取商户号（mchId）
+     * 3. 设置 API 密钥
+     * 4. 关联小程序 AppID
+     * 5. 配置支付回调通知地址
+     * 
+     * 注意：支付相关敏感信息仅在服务端配置
+     */
+    wxPayConfig: {
+      // 前端无需配置支付敏感信息，所有支付参数由服务端返回
     }
   },
 
@@ -86,21 +100,21 @@ App({
 
   // 判断是否使用 Mock 数据
   useMock() {
-    // 仅在 forceMock 为 true 时使用 Mock（用于后端不可用时的调试）
-    return this.globalData.forceMock === true;
+    return this.globalData.useMockMode === true;
   },
 
   // 登录
   login() {
     return new Promise((resolve, reject) => {
-      // 仅在强制 Mock 模式下使用 Mock 登录
+      // 根据 useMockMode 决定使用模拟登录还是真实微信登录
       if (this.useMock()) {
-        console.log('[App] 强制 Mock 模式，使用 Mock 登录');
+        console.log('[App] Mock 模式，使用模拟登录');
         this.mockLogin().then(resolve).catch(reject);
         return;
       }
       
-      // 所有环境默认使用真实微信登录（后端处理 code 换取 openid）
+      // 真实微信登录
+      console.log('[App] 生产模式，使用真实微信登录');
       this.wxLogin().then(resolve).catch(reject);
     });
   },
@@ -436,5 +450,110 @@ App({
     return this.globalData.cart.reduce((sum, item) => 
       sum + item.product.price * item.quantity, 0
     ).toFixed(2);
+  },
+
+  /**
+   * 发起支付
+   * @param {string} orderId - 订单ID
+   * @param {number} amount - 支付金额
+   * @returns {Promise} 支付结果
+   */
+  pay(orderId, amount) {
+    return new Promise((resolve, reject) => {
+      // 根据 useMockMode 决定使用模拟支付还是真实微信支付
+      if (this.useMock()) {
+        console.log('[App] Mock 模式，使用模拟支付');
+        this.mockPay(orderId, amount).then(resolve).catch(reject);
+        return;
+      }
+      
+      // 真实微信支付
+      console.log('[App] 生产模式，使用真实微信支付');
+      this.wxPay(orderId, amount).then(resolve).catch(reject);
+    });
+  },
+
+  /**
+   * 模拟支付（开发调试用）
+   */
+  mockPay(orderId, amount) {
+    return new Promise((resolve, reject) => {
+      wx.showModal({
+        title: '模拟支付',
+        content: `确认支付 ¥${amount} 吗？\n（当前为模拟支付模式）`,
+        confirmText: '确认支付',
+        cancelText: '取消',
+        success: (res) => {
+          if (res.confirm) {
+            // 模拟支付成功，通知后端更新订单状态
+            this.request({
+              url: `/orders/${orderId}/pay`,
+              method: 'PUT',
+              data: { mock: true }
+            }).then(result => {
+              resolve(result.data);
+            }).catch(reject);
+          } else {
+            reject(new Error('用户取消支付'));
+          }
+        },
+        fail: reject
+      });
+    });
+  },
+
+  /**
+   * 真实微信支付
+   * 
+   * 【生产环境配置说明】
+   * 1. 微信支付商户平台配置：
+   *    - 登录 https://pay.weixin.qq.com
+   *    - 获取商户号（mchId）
+   *    - 设置 API 密钥
+   *    - 关联小程序 AppID
+   * 
+   * 2. 后端配置环境变量：
+   *    - WX_MCH_ID: 商户号
+   *    - WX_MCH_KEY: 商户密钥
+   *    - WX_NOTIFY_URL: 支付回调通知地址
+   * 
+   * 3. 支付流程：
+   *    - 前端调用后端接口获取支付参数
+   *    - 后端调用微信统一下单接口
+   *    - 前端使用返回的参数调起微信支付
+   *    - 支付完成后微信通知后端
+   */
+  wxPay(orderId, amount) {
+    return new Promise((resolve, reject) => {
+      // 1. 调用后端接口获取支付参数
+      this.request({
+        url: `/orders/${orderId}/prepay`,
+        method: 'POST',
+        data: { amount }
+      }).then(result => {
+        const payParams = result.data;
+        
+        // 2. 调起微信支付
+        wx.requestPayment({
+          timeStamp: payParams.timeStamp,
+          nonceStr: payParams.nonceStr,
+          package: payParams.package,
+          signType: payParams.signType || 'MD5',
+          paySign: payParams.paySign,
+          success: (res) => {
+            console.log('[App] 微信支付成功', res);
+            resolve({ success: true, orderId });
+          },
+          fail: (err) => {
+            console.error('[App] 微信支付失败', err);
+            if (err.errMsg.includes('cancel')) {
+              reject(new Error('用户取消支付'));
+            } else {
+              reject(new Error('支付失败：' + (err.errMsg || '未知错误')));
+            }
+          }
+        });
+      }).catch(reject);
+    });
   }
 });
