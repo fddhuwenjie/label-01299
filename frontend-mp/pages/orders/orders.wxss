@@ -74,12 +74,14 @@
 .order-status {
   font-size: 26rpx;
   font-weight: bold;
-  padding: 6rpx 16rpx;
+  padding: 8rpx 20rpx;
   border-radius: 20rpx;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  line-height: 1.2;
+  line-height: 1;
+  height: 48rpx;
+  box-sizing: border-box;
 }
 
 .status-pending { color: #E74C3C; background: rgba(231, 76, 60, 0.1); }

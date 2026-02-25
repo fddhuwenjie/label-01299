@@ -381,8 +381,44 @@ App({
         code: 0,
         data: {
           list: [
-            { id: 1, pickup_code: '1234', status: 'completed', total_amount: '58.00', created_at: '2026-02-11T10:00:00Z', items: [{ product_name: '美式咖啡', quantity: 2 }] },
-            { id: 2, pickup_code: '5678', status: 'pending', total_amount: '32.00', created_at: '2026-02-11T09:30:00Z', items: [{ product_name: '拿铁咖啡', quantity: 1 }] }
+            { 
+              id: 1, 
+              order_no: 'CF20260225ABC123',
+              pickup_code: '1234', 
+              status: 'completed', 
+              total_amount: '58.00', 
+              created_at: '2026-02-11T10:00:00Z', 
+              items: [
+                { 
+                  id: 1,
+                  product_id: 1,
+                  product_name: '美式咖啡', 
+                  product_image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=240&h=240&fit=crop',
+                  price: '22.00',
+                  quantity: 2,
+                  specs: '{"size":"中杯","temperature":"热"}'
+                }
+              ] 
+            },
+            { 
+              id: 2, 
+              order_no: 'CF20260225DEF456',
+              pickup_code: '5678', 
+              status: 'pending', 
+              total_amount: '28.00', 
+              created_at: '2026-02-11T09:30:00Z', 
+              items: [
+                { 
+                  id: 2,
+                  product_id: 2,
+                  product_name: '拿铁咖啡', 
+                  product_image: 'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=240&h=240&fit=crop',
+                  price: '28.00',
+                  quantity: 1,
+                  specs: '{"size":"大杯","temperature":"冰"}'
+                }
+              ] 
+            }
           ],
           total: 2
         }

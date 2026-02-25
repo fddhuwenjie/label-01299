@@ -73,7 +73,24 @@ Page({
         url: `/orders?status=${this.data.currentTab}&page=${this.data.page}&limit=10`
       });
       
-      const newOrders = refresh ? res.data.list : [...this.data.orders, ...res.data.list];
+      // 处理订单数据，解析 specs 字段
+      const orderList = res.data.list.map(order => {
+        if (order.items) {
+          order.items = order.items.map(item => {
+            if (item.specs && typeof item.specs === 'string') {
+              try {
+                item.specs = JSON.parse(item.specs);
+              } catch (e) {
+                item.specs = {};
+              }
+            }
+            return item;
+          });
+        }
+        return order;
+      });
+      
+      const newOrders = refresh ? orderList : [...this.data.orders, ...orderList];
       const hasMore = res.data.list.length === 10;
       
       this.setData({
