@@ -32,35 +32,35 @@
   margin-bottom: 40rpx;
 }
 
-/* 头像容器 */
-.avatar-wrapper {
-  position: relative;
+/* 头像区域 */
+.avatar-area {
   flex-shrink: 0;
 }
 
 .avatar-btn {
+  position: relative;
   width: 140rpx;
   height: 140rpx;
   padding: 0;
   margin: 0;
   border: none;
   background: transparent;
-  border-radius: 50%;
-  overflow: hidden;
+  line-height: 1;
 }
 
 .avatar-btn::after {
   display: none;
 }
 
-.avatar {
+.avatar-img {
   width: 140rpx;
   height: 140rpx;
   border-radius: 50%;
   border: 4rpx solid rgba(255, 255, 255, 0.4);
+  display: block;
 }
 
-.avatar-badge {
+.camera-icon {
   position: absolute;
   right: 0;
   bottom: 0;
@@ -68,24 +68,16 @@
   height: 36rpx;
   background: #fff;
   border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  font-size: 18rpx;
+  line-height: 36rpx;
+  text-align: center;
   box-shadow: 0 2rpx 6rpx rgba(0,0,0,0.15);
 }
 
-.avatar-badge text {
-  font-size: 18rpx;
-}
-
-/* 用户信息 */
-.user-info-box {
+/* 信息区域 */
+.info-area {
   flex: 1;
   margin-left: 24rpx;
-}
-
-.nickname-box {
-  margin-bottom: 6rpx;
 }
 
 .nickname-input {
@@ -96,6 +88,7 @@
   width: 100%;
   height: 48rpx;
   line-height: 48rpx;
+  margin-bottom: 6rpx;
 }
 
 .nickname-placeholder {
@@ -103,9 +96,10 @@
   font-weight: normal;
 }
 
-.user-id-text {
+.user-id {
   font-size: 24rpx;
   color: rgba(255, 255, 255, 0.7);
+  display: block;
 }
 
 /* 未登录 */

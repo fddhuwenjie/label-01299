@@ -7,28 +7,24 @@
       <!-- 已登录 -->
       <block wx:if="{{isLogin}}">
         <view class="user-card">
-          <!-- 头像 -->
-          <view class="avatar-wrapper">
+          <!-- 头像区域 -->
+          <view class="avatar-area">
             <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
-              <image class="avatar" src="{{avatarUrl}}" mode="aspectFill" binderror="onAvatarError" />
+              <image class="avatar-img" src="{{avatarUrl}}" mode="aspectFill" binderror="onAvatarError" />
+              <view class="camera-icon">📷</view>
             </button>
-            <view class="avatar-badge">
-              <text>📷</text>
-            </view>
           </view>
-          <!-- 用户信息 -->
-          <view class="user-info-box">
-            <view class="nickname-box">
-              <input 
-                type="nickname" 
-                class="nickname-input" 
-                value="{{userInfo.nickname}}" 
-                placeholder="点击设置昵称"
-                placeholder-class="nickname-placeholder"
-                bindblur="onNicknameBlur"
-              />
-            </view>
-            <text class="user-id-text">ID: {{userInfo.id || '-'}}</text>
+          <!-- 信息区域 -->
+          <view class="info-area">
+            <input 
+              type="nickname" 
+              class="nickname-input" 
+              value="{{userInfo.nickname}}" 
+              placeholder="点击设置昵称"
+              placeholder-class="nickname-placeholder"
+              bindblur="onNicknameBlur"
+            />
+            <text class="user-id">ID: {{userInfo.id || '-'}}</text>
           </view>
         </view>
         <!-- 统计数据 -->
