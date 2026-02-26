@@ -29,12 +29,25 @@
 .user-card {
   display: flex;
   align-items: center;
+  justify-content: center;
   margin-bottom: 40rpx;
 }
 
-/* 头像 */
-.avatar-area {
+/* 头像按钮 */
+.avatar-btn {
+  width: 140rpx;
+  height: 140rpx;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  border-radius: 50%;
+  overflow: hidden;
   flex-shrink: 0;
+}
+
+.avatar-btn::after {
+  display: none;
 }
 
 .avatar-img {
@@ -64,16 +77,27 @@
 
 /* 信息 */
 .info-area {
-  flex: 1;
   margin-left: 24rpx;
 }
 
-.nickname {
+.nickname-input {
   font-size: 34rpx;
   font-weight: 600;
   color: #fff;
-  display: block;
+  background: transparent;
+  width: 300rpx;
+  height: 48rpx;
+  line-height: 48rpx;
   margin-bottom: 8rpx;
+}
+
+.nickname-placeholder {
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: normal;
+}
+
+.nickname-tip {
+  border-bottom: 1rpx dashed rgba(255, 255, 255, 0.4);
 }
 
 .user-id {

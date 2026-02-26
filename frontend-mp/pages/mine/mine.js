@@ -11,7 +11,7 @@ Page({
       completed_orders: 0,
       total_spent: 0
     },
-    defaultAvatar: 'https://mmbiz.qpic.cn/mmbiz/icTdbqWNOwNRna42FI9FhqmIJYcPYTpjnaLN4HFsOSYBhkPVYoVGvjpFQBCNnaIFSBw6dHtUfvA9bibwAGYtGjpg/0',
+    defaultAvatar: '',
     avatarUrl: ''
   },
 
@@ -38,7 +38,7 @@ Page({
       this.setData({
         isLogin: true,
         userInfo: userInfo,
-        avatarUrl: userInfo.avatar || this.data.defaultAvatar,
+        avatarUrl: userInfo.avatar || '',
         hasAvatar: this.isValidAvatar(userInfo.avatar),
         hasNickname: this.isValidNickname(userInfo.nickname)
       });
@@ -47,58 +47,74 @@ Page({
   },
 
   isValidAvatar(avatar) {
-    if (!avatar) return false;
-    if (avatar.includes('mmbiz.qpic.cn/mmbiz/icTdbqWNOwNRna42')) return false;
-    return true;
+    return avatar && avatar.length > 0 && !avatar.includes('mmbiz.qpic.cn/mmbiz/icTdbqWNOwNRna42');
   },
 
   isValidNickname(nickname) {
-    if (!nickname) return false;
-    if (nickname === '咖啡爱好者' || nickname === '微信用户') return false;
-    return true;
+    return nickname && nickname !== '咖啡爱好者' && nickname !== '微信用户';
   },
 
-  // 点击获取用户头像和昵称
-  onGetUserProfile() {
-    wx.getUserProfile({
-      desc: '用于完善会员资料',
-      success: async (res) => {
-        const { nickName, avatarUrl } = res.userInfo;
-        
-        this.setData({
-          avatarUrl: avatarUrl,
-          'userInfo.nickname': nickName,
-          hasAvatar: true,
-          hasNickname: true
-        });
-        
-        // 保存到服务器
-        try {
-          await app.request({
-            url: '/users/profile',
-            method: 'PUT',
-            data: { 
-              nickname: nickName,
-              avatar: avatarUrl 
-            }
-          });
-          
-          if (app.globalData.userInfo) {
-            app.globalData.userInfo.nickname = nickName;
-            app.globalData.userInfo.avatar = avatarUrl;
-            wx.setStorageSync('userInfo', app.globalData.userInfo);
-          }
-          
-          wx.showToast({ title: '获取成功', icon: 'success' });
-        } catch (error) {
-          console.error('保存用户信息失败:', error);
-        }
-      },
-      fail: (err) => {
-        console.log('用户拒绝授权', err);
-        wx.showToast({ title: '已取消', icon: 'none' });
-      }
+  // 选择头像
+  async onChooseAvatar(e) {
+    const { avatarUrl } = e.detail;
+    
+    this.setData({ 
+      avatarUrl,
+      hasAvatar: true
     });
+    
+    try {
+      await app.request({
+        url: '/users/profile',
+        method: 'PUT',
+        data: { avatar: avatarUrl }
+      });
+      
+      if (app.globalData.userInfo) {
+        app.globalData.userInfo.avatar = avatarUrl;
+        wx.setStorageSync('userInfo', app.globalData.userInfo);
+      }
+      
+      wx.showToast({ title: '头像已更新', icon: 'success' });
+    } catch (error) {
+      console.error('更新头像失败:', error);
+    }
+  },
+
+  // 昵称输入
+  onNicknameInput(e) {
+    const nickname = e.detail.value;
+    if (nickname) {
+      this.setData({ hasNickname: true });
+    }
+  },
+
+  // 昵称确认
+  async onNicknameBlur(e) {
+    const nickname = e.detail.value;
+    if (!nickname || nickname === this.data.userInfo?.nickname) return;
+    
+    this.setData({ 
+      'userInfo.nickname': nickname,
+      hasNickname: true
+    });
+    
+    try {
+      await app.request({
+        url: '/users/profile',
+        method: 'PUT',
+        data: { nickname }
+      });
+      
+      if (app.globalData.userInfo) {
+        app.globalData.userInfo.nickname = nickname;
+        wx.setStorageSync('userInfo', app.globalData.userInfo);
+      }
+      
+      wx.showToast({ title: '昵称已更新', icon: 'success' });
+    } catch (error) {
+      console.error('更新昵称失败:', error);
+    }
   },
 
   async loadUserInfo() {
@@ -109,7 +125,7 @@ Page({
       this.setData({
         userInfo: userInfo,
         isLogin: true,
-        avatarUrl: userInfo.avatar || this.data.defaultAvatar,
+        avatarUrl: userInfo.avatar || '',
         hasAvatar: this.isValidAvatar(userInfo.avatar),
         hasNickname: this.isValidNickname(userInfo.nickname)
       });
@@ -155,7 +171,7 @@ Page({
       this.setData({
         isLogin: true,
         userInfo: data.userInfo,
-        avatarUrl: data.userInfo.avatar || this.data.defaultAvatar,
+        avatarUrl: data.userInfo.avatar || '',
         hasAvatar: this.isValidAvatar(data.userInfo.avatar),
         hasNickname: this.isValidNickname(data.userInfo.nickname)
       });
