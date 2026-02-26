@@ -29,21 +29,27 @@
 .user-card {
   display: flex;
   align-items: center;
-  justify-content: center;
   margin-bottom: 40rpx;
+  padding: 0 10rpx;
 }
 
 /* 头像按钮 */
 .avatar-btn {
-  width: 140rpx;
-  height: 140rpx;
-  padding: 0;
-  margin: 0;
-  border: none;
-  background: transparent;
-  border-radius: 50%;
+  width: 140rpx !important;
+  height: 140rpx !important;
+  min-width: 140rpx !important;
+  min-height: 140rpx !important;
+  max-width: 140rpx !important;
+  max-height: 140rpx !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-radius: 70rpx !important;
   overflow: hidden;
   flex-shrink: 0;
+  box-sizing: border-box;
+  line-height: 140rpx;
 }
 
 .avatar-btn::after {
@@ -53,16 +59,15 @@
 .avatar-img {
   width: 140rpx;
   height: 140rpx;
-  border-radius: 50%;
-  border: 4rpx solid rgba(255, 255, 255, 0.4);
+  border-radius: 70rpx;
+  display: block;
 }
 
 .avatar-default {
   width: 140rpx;
   height: 140rpx;
-  border-radius: 50%;
+  border-radius: 70rpx;
   background: rgba(255, 255, 255, 0.15);
-  border: 2rpx dashed rgba(255, 255, 255, 0.5);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -78,6 +83,8 @@
 /* 信息 */
 .info-area {
   margin-left: 24rpx;
+  flex: 1;
+  padding-left: 0;
 }
 
 .nickname-input {
@@ -85,24 +92,22 @@
   font-weight: 600;
   color: #fff;
   background: transparent;
-  width: 300rpx;
-  height: 48rpx;
-  line-height: 48rpx;
+  width: 100%;
+  height: 50rpx;
+  line-height: 50rpx;
   margin-bottom: 8rpx;
+  padding: 0;
+  text-align: left;
 }
 
 .nickname-placeholder {
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.7);
   font-weight: normal;
-}
-
-.nickname-tip {
-  border-bottom: 1rpx dashed rgba(255, 255, 255, 0.4);
 }
 
 .user-id {
   font-size: 24rpx;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.6);
   display: block;
 }
 

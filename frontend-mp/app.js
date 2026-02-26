@@ -8,10 +8,14 @@ App({
     mockOrders: [],
     // 环境配置: development | staging | production
     env: 'development',
-    // 是否使用模拟模式（登录和支付）
-    // true: 使用模拟登录和模拟支付（开发调试用，无需后端）
-    // false: 使用真实微信登录和微信支付（需要后端服务）
-    useMockMode: false,
+    // 是否使用模拟模式（登录）
+    // true: 使用模拟登录（开发调试用，无需后端）
+    // false: 使用真实微信登录（需要后端服务）
+    useMockMode: true,
+    // 是否使用模拟支付（独立于登录模式）
+    // true: 使用模拟支付弹窗（无需配置微信支付）
+    // false: 使用真实微信支付（需要配置商户号等）
+    useMockPay: true,
     /**
      * 微信认证 OpenAPI 配置
      * 
@@ -609,44 +613,60 @@ App({
    */
   pay(orderId, amount) {
     return new Promise((resolve, reject) => {
-      // 根据 useMockMode 决定使用模拟支付还是真实微信支付
-      if (this.useMock()) {
-        console.log('[App] Mock 模式，使用模拟支付');
+      // 根据 useMockPay 决定使用模拟支付还是真实微信支付
+      if (this.globalData.useMockPay) {
+        console.log('[App] 使用模拟支付');
         this.mockPay(orderId, amount).then(resolve).catch(reject);
         return;
       }
       
       // 真实微信支付
-      console.log('[App] 生产模式，使用真实微信支付');
+      console.log('[App] 使用真实微信支付');
       this.wxPay(orderId, amount).then(resolve).catch(reject);
     });
   },
 
   /**
-   * 模拟支付（开发调试用，纯前端，无需后端）
+   * 模拟支付（开发调试用）
+   * 支持两种模式：
+   * 1. Mock 模式：纯前端更新订单状态
+   * 2. 真实登录模式：调用后端接口更新订单状态
    */
   mockPay(orderId, amount) {
     return new Promise((resolve, reject) => {
       wx.showModal({
         title: '模拟支付',
-        content: `确认支付 ¥${amount} 吗？\n（当前为模拟支付模式，无需后端）`,
+        content: `确认支付 ¥${amount} 吗？\n（模拟支付模式，无需微信支付配置）`,
         confirmText: '确认支付',
         cancelText: '取消',
-        success: (res) => {
+        success: async (res) => {
           if (res.confirm) {
-            // 纯前端更新订单状态
-            const orderIndex = this.globalData.mockOrders.findIndex(o => o.id === orderId);
-            if (orderIndex > -1) {
-              this.globalData.mockOrders[orderIndex].status = 'paid';
-              wx.setStorageSync('mockOrders', this.globalData.mockOrders);
+            try {
+              // 如果是 Mock 模式，纯前端更新
+              if (this.useMock()) {
+                const orderIndex = this.globalData.mockOrders.findIndex(o => o.id === orderId);
+                if (orderIndex > -1) {
+                  this.globalData.mockOrders[orderIndex].status = 'paid';
+                  wx.setStorageSync('mockOrders', this.globalData.mockOrders);
+                }
+              } else {
+                // 真实登录模式，调用后端接口更新订单状态
+                await this.request({
+                  url: `/orders/${orderId}/pay`,
+                  method: 'PUT'
+                });
+              }
+              
+              console.log('[App] 模拟支付成功', { orderId, amount });
+              resolve({ 
+                success: true, 
+                order_id: orderId,
+                status: 'paid'
+              });
+            } catch (error) {
+              console.error('[App] 更新订单状态失败', error);
+              reject(error);
             }
-            
-            console.log('[App] Mock 支付成功（纯前端模拟）', { orderId, amount });
-            resolve({ 
-              success: true, 
-              order_id: orderId,
-              status: 'paid'
-            });
           } else {
             reject(new Error('用户取消支付'));
           }
