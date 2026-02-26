@@ -6,29 +6,29 @@
     <view class="user-content">
       <!-- 已登录 -->
       <block wx:if="{{isLogin}}">
-        <view class="user-info">
-          <!-- 头像（可点击更换） -->
-          <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
-            <image class="avatar" src="{{avatarUrl}}" mode="aspectFill" binderror="onAvatarError" />
-            <view class="avatar-edit-icon">
+        <view class="user-card">
+          <!-- 头像 -->
+          <view class="avatar-wrapper">
+            <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+              <image class="avatar" src="{{avatarUrl}}" mode="aspectFill" binderror="onAvatarError" />
+            </button>
+            <view class="avatar-badge">
               <text>📷</text>
             </view>
-          </button>
-          <view class="user-detail">
-            <!-- 昵称 -->
-            <view class="nickname-row">
+          </view>
+          <!-- 用户信息 -->
+          <view class="user-info-box">
+            <view class="nickname-box">
               <input 
                 type="nickname" 
                 class="nickname-input" 
                 value="{{userInfo.nickname}}" 
                 placeholder="点击设置昵称"
-                placeholder-class="nickname-placeholder-text"
-                bindinput="onNicknameInput"
+                placeholder-class="nickname-placeholder"
                 bindblur="onNicknameBlur"
               />
-              <text class="edit-icon">✏️</text>
             </view>
-            <text class="user-id">ID: {{userInfo.id || '-'}}</text>
+            <text class="user-id-text">ID: {{userInfo.id || '-'}}</text>
           </view>
         </view>
         <!-- 统计数据 -->
