@@ -11,7 +11,7 @@ App({
     // 是否使用模拟模式（登录和支付）
     // true: 使用模拟登录和模拟支付（开发调试用，无需后端）
     // false: 使用真实微信登录和微信支付（需要后端服务）
-    useMockMode: true,
+    useMockMode: false,
     /**
      * 微信认证 OpenAPI 配置
      * 

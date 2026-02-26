@@ -14,7 +14,9 @@ Page({
     ],
     // 默认头像
     defaultAvatar: 'https://ui-avatars.com/api/?name=Coffee&background=8B4513&color=fff&size=140',
-    avatarUrl: 'https://ui-avatars.com/api/?name=Coffee&background=8B4513&color=fff&size=140'
+    avatarUrl: 'https://ui-avatars.com/api/?name=Coffee&background=8B4513&color=fff&size=140',
+    // 临时昵称（用于输入）
+    tempNickname: ''
   },
 
   onLoad() {
@@ -59,6 +61,66 @@ Page({
   // 头像加载失败时使用默认头像
   onAvatarError() {
     this.setData({ avatarUrl: this.data.defaultAvatar });
+  },
+
+  // 选择头像回调（微信新API）
+  async onChooseAvatar(e) {
+    const { avatarUrl } = e.detail;
+    
+    // 更新本地显示
+    this.setData({ avatarUrl });
+    
+    // 更新到服务器
+    try {
+      await app.request({
+        url: '/users/profile',
+        method: 'PUT',
+        data: { avatar: avatarUrl }
+      });
+      
+      // 更新全局用户信息
+      if (app.globalData.userInfo) {
+        app.globalData.userInfo.avatar = avatarUrl;
+        wx.setStorageSync('userInfo', app.globalData.userInfo);
+      }
+      
+      wx.showToast({ title: '头像已更新', icon: 'success' });
+    } catch (error) {
+      console.error('更新头像失败:', error);
+    }
+  },
+
+  // 昵称输入
+  onNicknameInput(e) {
+    this.setData({ tempNickname: e.detail.value });
+  },
+
+  // 昵称输入完成
+  async onNicknameBlur(e) {
+    const nickname = e.detail.value;
+    if (!nickname || nickname === this.data.userInfo?.nickname) return;
+    
+    try {
+      await app.request({
+        url: '/users/profile',
+        method: 'PUT',
+        data: { nickname }
+      });
+      
+      // 更新全局用户信息
+      if (app.globalData.userInfo) {
+        app.globalData.userInfo.nickname = nickname;
+        wx.setStorageSync('userInfo', app.globalData.userInfo);
+      }
+      
+      this.setData({
+        'userInfo.nickname': nickname
+      });
+      
+      wx.showToast({ title: '昵称已更新', icon: 'success' });
+    } catch (error) {
+      console.error('更新昵称失败:', error);
+    }
   },
 
   async loadUserInfo() {
@@ -133,31 +195,6 @@ Page({
         icon: 'none'
       });
     }
-  },
-
-  // 获取用户信息
-  getUserProfile() {
-    wx.getUserProfile({
-      desc: '用于完善会员资料',
-      success: async (res) => {
-        const userInfo = res.userInfo;
-        
-        try {
-          await app.request({
-            url: '/users/profile',
-            method: 'PUT',
-            data: {
-              nickname: userInfo.nickName,
-              avatar: userInfo.avatarUrl
-            }
-          });
-          
-          this.loadUserInfo();
-        } catch (error) {
-          console.error('更新用户信息失败:', error);
-        }
-      }
-    });
   },
 
   // 跳转到订单列表

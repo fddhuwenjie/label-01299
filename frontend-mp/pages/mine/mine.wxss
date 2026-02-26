@@ -40,6 +40,27 @@
   background-color: rgba(255, 255, 255, 0.2);
 }
 
+/* 头像按钮 */
+.avatar-btn {
+  width: 140rpx;
+  height: 140rpx;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.avatar-btn::after {
+  display: none;
+}
+
+.avatar-btn .avatar {
+  width: 140rpx;
+  height: 140rpx;
+}
+
 .default-avatar {
   width: 140rpx;
   height: 140rpx;
@@ -66,6 +87,28 @@
   font-weight: bold;
   display: block;
   margin-bottom: 8rpx;
+}
+
+/* 昵称输入框 */
+.nickname-input {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #fff;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin-bottom: 8rpx;
+  width: 100%;
+}
+
+.nickname-input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.profile-tip {
+  font-size: 22rpx;
+  opacity: 0.6;
+  display: block;
 }
 
 .phone {

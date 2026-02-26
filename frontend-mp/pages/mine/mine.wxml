@@ -7,10 +7,22 @@
       <!-- 已登录 -->
       <block wx:if="{{isLogin}}">
         <view class="user-info">
-          <image class="avatar" src="{{avatarUrl}}" mode="aspectFill" binderror="onAvatarError" />
+          <!-- 头像（可点击更换） -->
+          <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+            <image class="avatar" src="{{avatarUrl}}" mode="aspectFill" binderror="onAvatarError" />
+          </button>
           <view class="user-detail">
-            <text class="nickname">{{userInfo.nickname || '咖啡爱好者'}}</text>
+            <!-- 昵称（可点击修改） -->
+            <input 
+              type="nickname" 
+              class="nickname-input" 
+              value="{{userInfo.nickname || '咖啡爱好者'}}" 
+              placeholder="点击设置昵称"
+              bindinput="onNicknameInput"
+              bindblur="onNicknameBlur"
+            />
             <text class="phone" wx:if="{{userInfo.phone}}">{{userInfo.phone}}</text>
+            <text class="profile-tip" wx:if="{{!userInfo.phone}}">点击头像/昵称可修改</text>
           </view>
         </view>
         <!-- 统计数据 -->
