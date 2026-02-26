@@ -49,7 +49,8 @@
   border: none;
   background: transparent;
   border-radius: 50%;
-  overflow: hidden;
+  overflow: visible;
+  position: relative;
 }
 
 .avatar-btn::after {
@@ -59,25 +60,27 @@
 .avatar-btn .avatar {
   width: 140rpx;
   height: 140rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 255, 255, 0.4);
 }
 
-/* 头像占位符 */
-.avatar-placeholder {
-  width: 140rpx;
-  height: 140rpx;
+/* 头像编辑图标 */
+.avatar-edit-icon {
+  position: absolute;
+  right: -4rpx;
+  bottom: -4rpx;
+  width: 44rpx;
+  height: 44rpx;
+  background: #fff;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
-  border: 2rpx dashed rgba(255, 255, 255, 0.5);
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.2);
 }
 
-.avatar-placeholder-text {
+.avatar-edit-icon text {
   font-size: 22rpx;
-  color: rgba(255, 255, 255, 0.9);
-  text-align: center;
-  line-height: 1.4;
 }
 
 .default-avatar {
@@ -108,8 +111,10 @@
   margin-bottom: 8rpx;
 }
 
-/* 昵称输入框 */
-.nickname-wrapper {
+/* 昵称行 */
+.nickname-row {
+  display: flex;
+  align-items: center;
   margin-bottom: 8rpx;
 }
 
@@ -120,24 +125,24 @@
   background: transparent;
   border: none;
   padding: 0;
-  width: 100%;
+  flex: 1;
   min-height: 50rpx;
 }
 
-.nickname-input::placeholder {
-  color: rgba(255, 255, 255, 0.7);
+.nickname-placeholder-text {
+  color: rgba(255, 255, 255, 0.6);
   font-weight: normal;
 }
 
-.nickname-placeholder {
-  border-bottom: 2rpx dashed rgba(255, 255, 255, 0.5);
+.edit-icon {
+  font-size: 24rpx;
+  margin-left: 8rpx;
+  opacity: 0.7;
 }
 
-.profile-tip {
-  font-size: 22rpx;
-  opacity: 0.7;
-  display: block;
-  margin-top: 4rpx;
+.user-id {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .phone {
