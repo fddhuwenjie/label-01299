@@ -61,6 +61,25 @@
   height: 140rpx;
 }
 
+/* 头像占位符 */
+.avatar-placeholder {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2rpx dashed rgba(255, 255, 255, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-placeholder-text {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: center;
+  line-height: 1.4;
+}
+
 .default-avatar {
   width: 140rpx;
   height: 140rpx;
@@ -90,6 +109,10 @@
 }
 
 /* 昵称输入框 */
+.nickname-wrapper {
+  margin-bottom: 8rpx;
+}
+
 .nickname-input {
   font-size: 36rpx;
   font-weight: bold;
@@ -97,18 +120,24 @@
   background: transparent;
   border: none;
   padding: 0;
-  margin-bottom: 8rpx;
   width: 100%;
+  min-height: 50rpx;
 }
 
 .nickname-input::placeholder {
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: normal;
+}
+
+.nickname-placeholder {
+  border-bottom: 2rpx dashed rgba(255, 255, 255, 0.5);
 }
 
 .profile-tip {
   font-size: 22rpx;
-  opacity: 0.6;
+  opacity: 0.7;
   display: block;
+  margin-top: 4rpx;
 }
 
 .phone {

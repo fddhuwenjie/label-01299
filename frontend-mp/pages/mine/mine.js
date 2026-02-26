@@ -4,6 +4,8 @@ Page({
   data: {
     userInfo: null,
     isLogin: false,
+    hasRealAvatar: false,  // 是否有真实头像
+    hasRealNickname: false, // 是否有真实昵称
     stats: {
       total_orders: 0,
       completed_orders: 0,
@@ -40,18 +42,40 @@ Page({
     const userInfo = app.globalData.userInfo;
     
     if (token && userInfo) {
+      const hasRealAvatar = this.isRealAvatar(userInfo.avatar);
+      const hasRealNickname = this.isRealNickname(userInfo.nickname);
+      
       this.setData({
         isLogin: true,
         userInfo: userInfo,
-        avatarUrl: this.getValidAvatarUrl(userInfo.avatar)
+        avatarUrl: hasRealAvatar ? userInfo.avatar : this.data.defaultAvatar,
+        hasRealAvatar,
+        hasRealNickname
       });
       this.loadStats();
     }
   },
 
+  // 判断是否是真实头像（非默认）
+  isRealAvatar(avatar) {
+    if (!avatar) return false;
+    // 排除默认头像和占位头像
+    if (avatar.includes('ui-avatars.com')) return false;
+    if (avatar.includes('unsplash.com')) return false;
+    if (avatar.startsWith('/images/')) return false;
+    return true;
+  },
+
+  // 判断是否是真实昵称（非默认）
+  isRealNickname(nickname) {
+    if (!nickname) return false;
+    if (nickname === '咖啡爱好者') return false;
+    if (nickname === '微信用户') return false;
+    return true;
+  },
+
   // 获取有效的头像URL
   getValidAvatarUrl(avatar) {
-    // 如果头像是本地路径或无效，返回默认头像
     if (!avatar || avatar.startsWith('/images/') || avatar.startsWith('/')) {
       return this.data.defaultAvatar;
     }
@@ -60,7 +84,10 @@ Page({
 
   // 头像加载失败时使用默认头像
   onAvatarError() {
-    this.setData({ avatarUrl: this.data.defaultAvatar });
+    this.setData({ 
+      avatarUrl: this.data.defaultAvatar,
+      hasRealAvatar: false
+    });
   },
 
   // 选择头像回调（微信新API）
@@ -68,7 +95,10 @@ Page({
     const { avatarUrl } = e.detail;
     
     // 更新本地显示
-    this.setData({ avatarUrl });
+    this.setData({ 
+      avatarUrl,
+      hasRealAvatar: true
+    });
     
     // 更新到服务器
     try {
@@ -98,7 +128,10 @@ Page({
   // 昵称输入完成
   async onNicknameBlur(e) {
     const nickname = e.detail.value;
-    if (!nickname || nickname === this.data.userInfo?.nickname) return;
+    if (!nickname) return;
+    
+    // 检查是否和当前昵称相同
+    if (nickname === this.data.userInfo?.nickname) return;
     
     try {
       await app.request({
@@ -114,7 +147,8 @@ Page({
       }
       
       this.setData({
-        'userInfo.nickname': nickname
+        'userInfo.nickname': nickname,
+        hasRealNickname: this.isRealNickname(nickname)
       });
       
       wx.showToast({ title: '昵称已更新', icon: 'success' });
@@ -126,13 +160,19 @@ Page({
   async loadUserInfo() {
     try {
       const res = await app.request({ url: '/users/profile' });
+      const userInfo = res.data;
+      const hasRealAvatar = this.isRealAvatar(userInfo.avatar);
+      const hasRealNickname = this.isRealNickname(userInfo.nickname);
+      
       this.setData({
-        userInfo: res.data,
+        userInfo: userInfo,
         isLogin: true,
-        avatarUrl: this.getValidAvatarUrl(res.data.avatar)
+        avatarUrl: hasRealAvatar ? userInfo.avatar : this.data.defaultAvatar,
+        hasRealAvatar,
+        hasRealNickname
       });
-      app.globalData.userInfo = res.data;
-      wx.setStorageSync('userInfo', res.data);
+      app.globalData.userInfo = userInfo;
+      wx.setStorageSync('userInfo', userInfo);
     } catch (error) {
       console.error('获取用户信息失败:', error);
     }
@@ -177,10 +217,15 @@ Page({
     
     try {
       const data = await app.login();
+      const hasRealAvatar = this.isRealAvatar(data.userInfo.avatar);
+      const hasRealNickname = this.isRealNickname(data.userInfo.nickname);
+      
       this.setData({
         isLogin: true,
         userInfo: data.userInfo,
-        avatarUrl: this.getValidAvatarUrl(data.userInfo.avatar)
+        avatarUrl: hasRealAvatar ? data.userInfo.avatar : this.data.defaultAvatar,
+        hasRealAvatar,
+        hasRealNickname
       });
       this.loadStats();
       wx.hideLoading();
@@ -232,6 +277,8 @@ Page({
             isLogin: false,
             userInfo: null,
             avatarUrl: this.data.defaultAvatar,
+            hasRealAvatar: false,
+            hasRealNickname: false,
             stats: {
               total_orders: 0,
               completed_orders: 0,

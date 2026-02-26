@@ -9,20 +9,26 @@
         <view class="user-info">
           <!-- 头像（可点击更换） -->
           <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
-            <image class="avatar" src="{{avatarUrl}}" mode="aspectFill" binderror="onAvatarError" />
+            <image wx:if="{{hasRealAvatar}}" class="avatar" src="{{avatarUrl}}" mode="aspectFill" binderror="onAvatarError" />
+            <view wx:else class="avatar-placeholder">
+              <text class="avatar-placeholder-text">点击\n设置头像</text>
+            </view>
           </button>
           <view class="user-detail">
             <!-- 昵称（可点击修改） -->
-            <input 
-              type="nickname" 
-              class="nickname-input" 
-              value="{{userInfo.nickname || '咖啡爱好者'}}" 
-              placeholder="点击设置昵称"
-              bindinput="onNicknameInput"
-              bindblur="onNicknameBlur"
-            />
+            <view class="nickname-wrapper">
+              <input 
+                type="nickname" 
+                class="nickname-input {{hasRealNickname ? '' : 'nickname-placeholder'}}" 
+                value="{{hasRealNickname ? userInfo.nickname : ''}}" 
+                placeholder="点击设置昵称"
+                placeholder-class="nickname-placeholder"
+                bindinput="onNicknameInput"
+                bindblur="onNicknameBlur"
+              />
+            </view>
             <text class="phone" wx:if="{{userInfo.phone}}">{{userInfo.phone}}</text>
-            <text class="profile-tip" wx:if="{{!userInfo.phone}}">点击头像/昵称可修改</text>
+            <text class="profile-tip" wx:if="{{!hasRealAvatar || !hasRealNickname}}">点击头像/昵称获取微信信息</text>
           </view>
         </view>
         <!-- 统计数据 -->
