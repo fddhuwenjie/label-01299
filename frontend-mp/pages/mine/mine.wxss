@@ -32,24 +32,9 @@
   margin-bottom: 40rpx;
 }
 
-/* 头像区域 */
+/* 头像 */
 .avatar-area {
   flex-shrink: 0;
-}
-
-.avatar-btn {
-  position: relative;
-  width: 140rpx;
-  height: 140rpx;
-  padding: 0;
-  margin: 0;
-  border: none;
-  background: transparent;
-  line-height: 1;
-}
-
-.avatar-btn::after {
-  display: none;
 }
 
 .avatar-img {
@@ -57,43 +42,38 @@
   height: 140rpx;
   border-radius: 50%;
   border: 4rpx solid rgba(255, 255, 255, 0.4);
-  display: block;
 }
 
-.camera-icon {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 36rpx;
-  height: 36rpx;
-  background: #fff;
+.avatar-default {
+  width: 140rpx;
+  height: 140rpx;
   border-radius: 50%;
-  font-size: 18rpx;
-  line-height: 36rpx;
-  text-align: center;
-  box-shadow: 0 2rpx 6rpx rgba(0,0,0,0.15);
+  background: rgba(255, 255, 255, 0.15);
+  border: 2rpx dashed rgba(255, 255, 255, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* 信息区域 */
+.avatar-tip {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* 信息 */
 .info-area {
   flex: 1;
   margin-left: 24rpx;
 }
 
-.nickname-input {
+.nickname {
   font-size: 34rpx;
   font-weight: 600;
   color: #fff;
-  background: transparent;
-  width: 100%;
-  height: 48rpx;
-  line-height: 48rpx;
-  margin-bottom: 6rpx;
-}
-
-.nickname-placeholder {
-  color: rgba(255, 255, 255, 0.6);
-  font-weight: normal;
+  display: block;
+  margin-bottom: 8rpx;
 }
 
 .user-id {

@@ -4,12 +4,13 @@ Page({
   data: {
     userInfo: null,
     isLogin: false,
+    hasAvatar: false,
+    hasNickname: false,
     stats: {
       total_orders: 0,
       completed_orders: 0,
       total_spent: 0
     },
-    // 默认头像
     defaultAvatar: 'https://mmbiz.qpic.cn/mmbiz/icTdbqWNOwNRna42FI9FhqmIJYcPYTpjnaLN4HFsOSYBhkPVYoVGvjpFQBCNnaIFSBw6dHtUfvA9bibwAGYtGjpg/0',
     avatarUrl: ''
   },
@@ -37,65 +38,68 @@ Page({
       this.setData({
         isLogin: true,
         userInfo: userInfo,
-        avatarUrl: userInfo.avatar || this.data.defaultAvatar
+        avatarUrl: userInfo.avatar || this.data.defaultAvatar,
+        hasAvatar: this.isValidAvatar(userInfo.avatar),
+        hasNickname: this.isValidNickname(userInfo.nickname)
       });
       this.loadStats();
     }
   },
 
-  onAvatarError() {
-    this.setData({ avatarUrl: this.data.defaultAvatar });
+  isValidAvatar(avatar) {
+    if (!avatar) return false;
+    if (avatar.includes('mmbiz.qpic.cn/mmbiz/icTdbqWNOwNRna42')) return false;
+    return true;
   },
 
-  // 选择头像
-  async onChooseAvatar(e) {
-    const { avatarUrl } = e.detail;
-    
-    this.setData({ avatarUrl });
-    
-    try {
-      await app.request({
-        url: '/users/profile',
-        method: 'PUT',
-        data: { avatar: avatarUrl }
-      });
-      
-      if (app.globalData.userInfo) {
-        app.globalData.userInfo.avatar = avatarUrl;
-        wx.setStorageSync('userInfo', app.globalData.userInfo);
+  isValidNickname(nickname) {
+    if (!nickname) return false;
+    if (nickname === '咖啡爱好者' || nickname === '微信用户') return false;
+    return true;
+  },
+
+  // 点击获取用户头像和昵称
+  onGetUserProfile() {
+    wx.getUserProfile({
+      desc: '用于完善会员资料',
+      success: async (res) => {
+        const { nickName, avatarUrl } = res.userInfo;
+        
+        this.setData({
+          avatarUrl: avatarUrl,
+          'userInfo.nickname': nickName,
+          hasAvatar: true,
+          hasNickname: true
+        });
+        
+        // 保存到服务器
+        try {
+          await app.request({
+            url: '/users/profile',
+            method: 'PUT',
+            data: { 
+              nickname: nickName,
+              avatar: avatarUrl 
+            }
+          });
+          
+          if (app.globalData.userInfo) {
+            app.globalData.userInfo.nickname = nickName;
+            app.globalData.userInfo.avatar = avatarUrl;
+            wx.setStorageSync('userInfo', app.globalData.userInfo);
+          }
+          
+          wx.showToast({ title: '获取成功', icon: 'success' });
+        } catch (error) {
+          console.error('保存用户信息失败:', error);
+        }
+      },
+      fail: (err) => {
+        console.log('用户拒绝授权', err);
+        wx.showToast({ title: '已取消', icon: 'none' });
       }
-      
-      wx.showToast({ title: '头像已更新', icon: 'success' });
-    } catch (error) {
-      console.error('更新头像失败:', error);
-    }
+    });
   },
-
-  // 昵称输入完成
-  async onNicknameBlur(e) {
-    const nickname = e.detail.value;
-    if (!nickname || nickname === this.data.userInfo?.nickname) return;
-    
-    try {
-      await app.request({
-        url: '/users/profile',
-        method: 'PUT',
-        data: { nickname }
-      });
-      
-      if (app.globalData.userInfo) {
-        app.globalData.userInfo.nickname = nickname;
-        wx.setStorageSync('userInfo', app.globalData.userInfo);
-      }
-      
-      this.setData({ 'userInfo.nickname': nickname });
-      wx.showToast({ title: '昵称已更新', icon: 'success' });
-    } catch (error) {
-      console.error('更新昵称失败:', error);
-    }
-  },
-
-  onNicknameInput(e) {},
 
   async loadUserInfo() {
     try {
@@ -105,7 +109,9 @@ Page({
       this.setData({
         userInfo: userInfo,
         isLogin: true,
-        avatarUrl: userInfo.avatar || this.data.defaultAvatar
+        avatarUrl: userInfo.avatar || this.data.defaultAvatar,
+        hasAvatar: this.isValidAvatar(userInfo.avatar),
+        hasNickname: this.isValidNickname(userInfo.nickname)
       });
       app.globalData.userInfo = userInfo;
       wx.setStorageSync('userInfo', userInfo);
@@ -149,7 +155,9 @@ Page({
       this.setData({
         isLogin: true,
         userInfo: data.userInfo,
-        avatarUrl: data.userInfo.avatar || this.data.defaultAvatar
+        avatarUrl: data.userInfo.avatar || this.data.defaultAvatar,
+        hasAvatar: this.isValidAvatar(data.userInfo.avatar),
+        hasNickname: this.isValidNickname(data.userInfo.nickname)
       });
       this.loadStats();
       wx.hideLoading();
@@ -160,15 +168,8 @@ Page({
     }
   },
 
-  goToOrders(e) {
+  goToOrders() {
     wx.switchTab({ url: '/pages/orders/orders' });
-  },
-
-  handleMenuClick(e) {
-    const { action } = e.currentTarget.dataset;
-    if (action === 'orders') {
-      wx.switchTab({ url: '/pages/orders/orders' });
-    }
   },
 
   handleLogout() {
@@ -186,7 +187,9 @@ Page({
           this.setData({
             isLogin: false,
             userInfo: null,
-            avatarUrl: this.data.defaultAvatar,
+            avatarUrl: '',
+            hasAvatar: false,
+            hasNickname: false,
             stats: { total_orders: 0, completed_orders: 0, total_spent: 0 }
           });
           

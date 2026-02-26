@@ -6,24 +6,17 @@
     <view class="user-content">
       <!-- 已登录 -->
       <block wx:if="{{isLogin}}">
-        <view class="user-card">
-          <!-- 头像区域 -->
+        <view class="user-card" bindtap="onGetUserProfile">
+          <!-- 头像 -->
           <view class="avatar-area">
-            <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
-              <image class="avatar-img" src="{{avatarUrl}}" mode="aspectFill" binderror="onAvatarError" />
-              <view class="camera-icon">📷</view>
-            </button>
+            <image wx:if="{{hasAvatar}}" class="avatar-img" src="{{avatarUrl}}" mode="aspectFill" />
+            <view wx:else class="avatar-default">
+              <text class="avatar-tip">点击\n获取头像</text>
+            </view>
           </view>
-          <!-- 信息区域 -->
+          <!-- 信息 -->
           <view class="info-area">
-            <input 
-              type="nickname" 
-              class="nickname-input" 
-              value="{{userInfo.nickname}}" 
-              placeholder="点击设置昵称"
-              placeholder-class="nickname-placeholder"
-              bindblur="onNicknameBlur"
-            />
+            <text class="nickname">{{hasNickname ? userInfo.nickname : '点击获取昵称'}}</text>
             <text class="user-id">ID: {{userInfo.id || '-'}}</text>
           </view>
         </view>
