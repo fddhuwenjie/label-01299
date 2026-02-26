@@ -49,7 +49,7 @@ npm run dev
 | 服务 | 端口 | 说明 |
 |------|------|------|
 | backend | 3001 | 后端 API 服务 |
-| frontend-admin | 8081 | 管理后台 |
+| frontend-admin | 8083 | 管理后台 |
 | mysql | 3306 | MySQL 数据库 |
 
 ### API 端点
@@ -64,7 +64,7 @@ npm run dev
 ## 测试账号
 
 ### 管理后台
-- **访问地址**: http://localhost:8081
+- **访问地址**: http://localhost:8083
 - **手机号**: 13800138000
 - **密码**: admin123
 
