@@ -4,11 +4,13 @@ App({
     token: null,
     baseUrl: 'http://localhost:3001/api',
     cart: [],
+    // Mock 订单存储（纯前端模式）
+    mockOrders: [],
     // 环境配置: development | staging | production
     env: 'development',
     // 是否使用模拟模式（登录和支付）
-    // true: 使用模拟登录和模拟支付（开发调试用）
-    // false: 使用真实微信登录和微信支付
+    // true: 使用模拟登录和模拟支付（开发调试用，无需后端）
+    // false: 使用真实微信登录和微信支付（需要后端服务）
     useMockMode: true,
     /**
      * 微信认证 OpenAPI 配置
@@ -59,12 +61,14 @@ App({
     const token = wx.getStorageSync('token');
     const userInfo = wx.getStorageSync('userInfo');
     const cart = wx.getStorageSync('cart') || [];
+    const mockOrders = wx.getStorageSync('mockOrders') || [];
     
     if (token) {
       this.globalData.token = token;
       this.globalData.userInfo = userInfo;
     }
     this.globalData.cart = cart;
+    this.globalData.mockOrders = mockOrders;
   },
 
   // 初始化环境配置
@@ -119,34 +123,28 @@ App({
     });
   },
 
-  // Mock 登录（开发环境）
+  // Mock 登录（纯前端模拟，不依赖后端）
   mockLogin() {
-    return new Promise((resolve, reject) => {
-      // 调用后端模拟登录接口
-      wx.login({
-        success: (res) => {
-          // 即使是 mock，也走后端接口保持数据一致性
-          wx.request({
-            url: this.globalData.baseUrl + '/auth/login',
-            method: 'POST',
-            data: { code: res.code || 'mock_code' },
-            success: (response) => {
-              if (response.data.code === 0) {
-                this.globalData.token = response.data.data.token;
-                this.globalData.userInfo = response.data.data.userInfo;
-                wx.setStorageSync('token', response.data.data.token);
-                wx.setStorageSync('userInfo', response.data.data.userInfo);
-                console.log('[App] Mock 登录成功', response.data.data);
-                resolve(response.data.data);
-              } else {
-                reject(new Error(response.data.message || '登录失败'));
-              }
-            },
-            fail: reject
-          });
-        },
-        fail: reject
-      });
+    return new Promise((resolve) => {
+      // 模拟网络延迟
+      setTimeout(() => {
+        const mockUserInfo = {
+          id: 1,
+          openid: 'mock_openid_' + Date.now(),
+          nickname: '咖啡爱好者',
+          avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=140&h=140&fit=crop',
+          phone: '138****8000'
+        };
+        const mockToken = 'mock_token_' + Date.now();
+        
+        this.globalData.token = mockToken;
+        this.globalData.userInfo = mockUserInfo;
+        wx.setStorageSync('token', mockToken);
+        wx.setStorageSync('userInfo', mockUserInfo);
+        
+        console.log('[App] Mock 登录成功（纯前端模拟）', { token: mockToken, userInfo: mockUserInfo });
+        resolve({ token: mockToken, userInfo: mockUserInfo });
+      }, 500);
     });
   },
 
@@ -365,66 +363,179 @@ App({
     if (url === '/orders' && method === 'POST') {
       // 根据购物车计算实际金额
       const totalAmount = this.getCartTotal();
+      const cart = this.globalData.cart;
+      const orderNo = 'CF' + new Date().toISOString().slice(0,10).replace(/-/g,'') + Math.random().toString(36).substring(2, 8).toUpperCase();
+      const pickupCode = String(Math.floor(1000 + Math.random() * 9000));
+      const orderId = Date.now();
+      
+      // 创建订单项
+      const items = cart.map((item, index) => ({
+        id: orderId * 100 + index,
+        product_id: item.product.id,
+        product_name: item.product.name,
+        product_image: item.product.image,
+        price: item.product.price.toFixed(2),
+        quantity: item.quantity,
+        specs: JSON.stringify(item.specs || {})
+      }));
+      
+      // 创建新订单
+      const newOrder = {
+        id: orderId,
+        order_no: orderNo,
+        pickup_code: pickupCode,
+        status: 'pending',
+        total_amount: totalAmount,
+        created_at: new Date().toISOString(),
+        items: items
+      };
+      
+      // 保存到 Mock 订单列表
+      this.globalData.mockOrders.unshift(newOrder);
+      wx.setStorageSync('mockOrders', this.globalData.mockOrders);
+      
       return {
         code: 0,
         data: {
-          id: Date.now(),
-          pickup_code: String(Math.floor(1000 + Math.random() * 9000)),
+          id: orderId,
+          order_no: orderNo,
+          pickup_code: pickupCode,
           status: 'pending',
           total_amount: totalAmount,
-          created_at: new Date().toISOString()
+          created_at: newOrder.created_at
         }
       };
     }
     
     // 订单列表
     if (url === '/orders' || url.startsWith('/orders?')) {
+      // 合并 Mock 创建的订单和默认示例订单
+      const mockOrders = this.globalData.mockOrders || [];
+      const defaultOrders = [
+        { 
+          id: 1, 
+          order_no: 'CF20260225ABC123',
+          pickup_code: '1234', 
+          status: 'completed', 
+          total_amount: '58.00', 
+          created_at: '2026-02-11T10:00:00Z', 
+          items: [
+            { 
+              id: 1,
+              product_id: 1,
+              product_name: '美式咖啡', 
+              product_image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=240&h=240&fit=crop',
+              price: '22.00',
+              quantity: 2,
+              specs: '{"size":"中杯","temperature":"热"}'
+            }
+          ] 
+        },
+        { 
+          id: 2, 
+          order_no: 'CF20260225DEF456',
+          pickup_code: '5678', 
+          status: 'pending', 
+          total_amount: '28.00', 
+          created_at: '2026-02-11T09:30:00Z', 
+          items: [
+            { 
+              id: 2,
+              product_id: 2,
+              product_name: '拿铁咖啡', 
+              product_image: 'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=240&h=240&fit=crop',
+              price: '28.00',
+              quantity: 1,
+              specs: '{"size":"大杯","temperature":"冰"}'
+            }
+          ] 
+        }
+      ];
+      
+      // 合并订单列表（Mock 订单在前）
+      const allOrders = [...mockOrders, ...defaultOrders];
+      
+      // 根据状态筛选
+      const statusMatch = url.match(/status=([^&]+)/);
+      const statusFilter = statusMatch ? statusMatch[1] : 'all';
+      
+      let filteredOrders = allOrders;
+      if (statusFilter && statusFilter !== 'all') {
+        filteredOrders = allOrders.filter(o => o.status === statusFilter);
+      }
+      
       return {
         code: 0,
         data: {
-          list: [
-            { 
-              id: 1, 
-              order_no: 'CF20260225ABC123',
-              pickup_code: '1234', 
-              status: 'completed', 
-              total_amount: '58.00', 
-              created_at: '2026-02-11T10:00:00Z', 
-              items: [
-                { 
-                  id: 1,
-                  product_id: 1,
-                  product_name: '美式咖啡', 
-                  product_image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=240&h=240&fit=crop',
-                  price: '22.00',
-                  quantity: 2,
-                  specs: '{"size":"中杯","temperature":"热"}'
-                }
-              ] 
-            },
-            { 
-              id: 2, 
-              order_no: 'CF20260225DEF456',
-              pickup_code: '5678', 
-              status: 'pending', 
-              total_amount: '28.00', 
-              created_at: '2026-02-11T09:30:00Z', 
-              items: [
-                { 
-                  id: 2,
-                  product_id: 2,
-                  product_name: '拿铁咖啡', 
-                  product_image: 'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=240&h=240&fit=crop',
-                  price: '28.00',
-                  quantity: 1,
-                  specs: '{"size":"大杯","temperature":"冰"}'
-                }
-              ] 
-            }
-          ],
-          total: 2
+          list: filteredOrders,
+          total: filteredOrders.length
         }
       };
+    }
+    
+    // 取消订单
+    if (url.match(/^\/orders\/\d+\/cancel$/) && method === 'PUT') {
+      const orderId = parseInt(url.split('/')[2]);
+      const orderIndex = this.globalData.mockOrders.findIndex(o => o.id === orderId);
+      if (orderIndex > -1) {
+        this.globalData.mockOrders[orderIndex].status = 'cancelled';
+        wx.setStorageSync('mockOrders', this.globalData.mockOrders);
+      }
+      return { code: 0, message: '取消成功' };
+    }
+    
+    // 支付订单（Mock 模式纯前端处理）
+    if (url.match(/^\/orders\/\d+\/pay$/) && method === 'PUT') {
+      const orderId = parseInt(url.split('/')[2]);
+      const orderIndex = this.globalData.mockOrders.findIndex(o => o.id === orderId);
+      if (orderIndex > -1) {
+        this.globalData.mockOrders[orderIndex].status = 'paid';
+        wx.setStorageSync('mockOrders', this.globalData.mockOrders);
+      }
+      return { 
+        code: 0, 
+        data: { order_id: orderId, status: 'paid' },
+        message: '支付成功' 
+      };
+    }
+    
+    // 用户统计
+    if (url === '/users/stats') {
+      const mockOrders = this.globalData.mockOrders || [];
+      const completedOrders = mockOrders.filter(o => o.status === 'completed');
+      const totalSpent = completedOrders.reduce((sum, o) => sum + parseFloat(o.total_amount), 0);
+      
+      return {
+        code: 0,
+        data: {
+          total_orders: mockOrders.length,
+          completed_orders: completedOrders.length,
+          total_spent: totalSpent.toFixed(2)
+        }
+      };
+    }
+    
+    // 用户资料
+    if (url === '/users/profile' && (!method || method === 'GET')) {
+      const userInfo = this.globalData.userInfo;
+      return {
+        code: 0,
+        data: userInfo || {
+          id: 1,
+          nickname: '咖啡爱好者',
+          avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=140&h=140&fit=crop',
+          phone: '138****8000'
+        }
+      };
+    }
+    
+    // 更新用户资料
+    if (url === '/users/profile' && method === 'PUT') {
+      if (data && this.globalData.userInfo) {
+        Object.assign(this.globalData.userInfo, data);
+        wx.setStorageSync('userInfo', this.globalData.userInfo);
+      }
+      return { code: 0, message: '更新成功' };
     }
     
     // 默认返回
@@ -512,25 +623,30 @@ App({
   },
 
   /**
-   * 模拟支付（开发调试用）
+   * 模拟支付（开发调试用，纯前端，无需后端）
    */
   mockPay(orderId, amount) {
     return new Promise((resolve, reject) => {
       wx.showModal({
         title: '模拟支付',
-        content: `确认支付 ¥${amount} 吗？\n（当前为模拟支付模式）`,
+        content: `确认支付 ¥${amount} 吗？\n（当前为模拟支付模式，无需后端）`,
         confirmText: '确认支付',
         cancelText: '取消',
         success: (res) => {
           if (res.confirm) {
-            // 模拟支付成功，通知后端更新订单状态
-            this.request({
-              url: `/orders/${orderId}/pay`,
-              method: 'PUT',
-              data: { mock: true }
-            }).then(result => {
-              resolve(result.data);
-            }).catch(reject);
+            // 纯前端更新订单状态
+            const orderIndex = this.globalData.mockOrders.findIndex(o => o.id === orderId);
+            if (orderIndex > -1) {
+              this.globalData.mockOrders[orderIndex].status = 'paid';
+              wx.setStorageSync('mockOrders', this.globalData.mockOrders);
+            }
+            
+            console.log('[App] Mock 支付成功（纯前端模拟）', { orderId, amount });
+            resolve({ 
+              success: true, 
+              order_id: orderId,
+              status: 'paid'
+            });
           } else {
             reject(new Error('用户取消支付'));
           }
