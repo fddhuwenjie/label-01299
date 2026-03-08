@@ -250,12 +250,17 @@ router.put('/:id/cancel', verifyToken, async (req, res) => {
   }
 });
 
-// 模拟支付（开发环境）
+/**
+ * 支付接口
+ * 
+ * 根据环境变量 MOCK_PAY 决定支付模式：
+ * - MOCK_PAY=true（默认）：模拟支付，直接将订单标记为已支付
+ * - MOCK_PAY=false：真实微信支付，需配置 WX_MCH_ID / WX_MCH_KEY / WX_NOTIFY_URL
+ */
 router.put('/:id/pay', verifyToken, async (req, res) => {
   try {
     const { id } = req.params;
     const userId = req.user.id;
-    const { mock } = req.body;
     
     const [orders] = await db.query('SELECT * FROM orders WHERE id = ? AND user_id = ?', [id, userId]);
     
@@ -266,80 +271,52 @@ router.put('/:id/pay', verifyToken, async (req, res) => {
     if (orders[0].status !== 'pending') {
       return res.status(400).json({ code: 400, message: '该订单状态无法支付' });
     }
-    
-    // 更新订单状态为已支付
-    await db.query('UPDATE orders SET status = ? WHERE id = ?', ['paid', id]);
-    
-    console.log(`[订单支付] 订单 ${id} 支付成功 (mock: ${mock})`);
-    
-    res.json({ 
-      code: 0, 
-      data: { 
-        order_id: id,
-        status: 'paid'
-      },
-      message: '支付成功' 
-    });
-  } catch (error) {
-    console.error('支付失败:', error);
-    res.status(500).json({ code: 500, message: '支付失败' });
-  }
-});
 
-/**
- * 预支付接口（生产环境微信支付）
- * 
- * 此接口用于获取微信支付参数
- * 需要配置以下环境变量：
- * - WX_APPID: 小程序 AppID
- * - WX_MCH_ID: 微信支付商户号
- * - WX_MCH_KEY: 微信支付商户密钥
- * - WX_NOTIFY_URL: 支付回调通知地址
- */
-router.post('/:id/prepay', verifyToken, async (req, res) => {
-  try {
-    const { id } = req.params;
-    const userId = req.user.id;
-    
-    const [orders] = await db.query('SELECT * FROM orders WHERE id = ? AND user_id = ?', [id, userId]);
-    
-    if (orders.length === 0) {
-      return res.status(404).json({ code: 404, message: '订单不存在' });
+    const isMockPay = process.env.MOCK_PAY !== 'false';
+
+    if (isMockPay) {
+      // 模拟支付：直接更新订单状态
+      await db.query('UPDATE orders SET status = ? WHERE id = ?', ['paid', id]);
+      console.log(`[模拟支付] 订单 ${id} 支付成功，金额 ¥${orders[0].total_amount}`);
+      
+      return res.json({ 
+        code: 0, 
+        data: { 
+          order_id: id,
+          status: 'paid',
+          mock: true
+        },
+        message: '模拟支付成功' 
+      });
     }
-    
-    if (orders[0].status !== 'pending') {
-      return res.status(400).json({ code: 400, message: '该订单状态无法支付' });
-    }
-    
-    const order = orders[0];
-    
-    // TODO: 生产环境需要调用微信支付统一下单接口
-    // 参考文档: https://pay.weixin.qq.com/wiki/doc/api/wxa/wxa_api.php?chapter=9_1
-    
-    // 检查是否配置了微信支付
+
+    // 真实支付：调用微信支付统一下单接口
     if (!process.env.WX_MCH_ID || !process.env.WX_MCH_KEY) {
       return res.status(500).json({ 
         code: 500, 
-        message: '微信支付未配置，请在后端配置 WX_MCH_ID 和 WX_MCH_KEY 环境变量' 
+        message: '微信支付未配置，请设置 WX_MCH_ID 和 WX_MCH_KEY 环境变量，或设置 MOCK_PAY=true 使用模拟支付' 
       });
     }
-    
-    // 这里应该调用微信支付统一下单接口
-    // 返回前端需要的支付参数
-    // 示例返回（实际需要从微信接口获取）：
+
+    // TODO: 调用微信支付统一下单接口获取 prepay_id
+    // 参考: https://pay.weixin.qq.com/wiki/doc/api/wxa/wxa_api.php?chapter=9_1
+    const order = orders[0];
     res.json({
       code: 0,
       data: {
+        order_id: id,
+        mock: false,
+        // 以下字段需要从微信支付接口获取
         timeStamp: String(Math.floor(Date.now() / 1000)),
         nonceStr: Math.random().toString(36).substring(2, 15),
         package: `prepay_id=wx${Date.now()}`,
         signType: 'MD5',
-        paySign: 'PLACEHOLDER_SIGN'  // 实际需要计算签名
+        paySign: 'PLACEHOLDER_SIGN'
       }
     });
   } catch (error) {
-    console.error('预支付失败:', error);
-    res.status(500).json({ code: 500, message: '预支付失败' });
+    console.error('支付失败:', error);
+    res.status(500).json({ code: 500, message: '支付失败' });
   }
 });
 

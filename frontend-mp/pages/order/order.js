@@ -237,7 +237,8 @@ Page({
       
       // 发起支付
       try {
-        await app.payOrder(orderId);
+        const payRes = await app.payOrder(orderId);
+        const isMock = payRes.data && payRes.data.mock;
         
         // 支付成功，清空购物车
         app.clearCart();
@@ -246,8 +247,8 @@ Page({
         
         // 跳转到订单列表
         wx.showModal({
-          title: '支付成功',
-          content: `取餐码：${res.data.pickup_code}`,
+          title: isMock ? '模拟支付成功' : '支付成功',
+          content: `取餐码：${res.data.pickup_code}${isMock ? '\n（当前为模拟支付环境）' : ''}`,
           showCancel: false,
           success: () => {
             wx.switchTab({

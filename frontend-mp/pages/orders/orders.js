@@ -131,10 +131,11 @@ Page({
     const { order } = e.currentTarget.dataset;
     
     try {
-      await app.payOrder(order.id);
+      const payRes = await app.payOrder(order.id);
+      const isMock = payRes.data && payRes.data.mock;
       
       wx.showToast({
-        title: '支付成功',
+        title: isMock ? '模拟支付成功' : '支付成功',
         icon: 'success'
       });
       

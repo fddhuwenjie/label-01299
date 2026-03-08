@@ -2,7 +2,7 @@ App({
   globalData: {
     userInfo: null,
     token: null,
-    baseUrl: 'http://localhost:3000/api',
+    baseUrl: 'http://localhost:3001/api',
     cart: []
   },
 
@@ -94,12 +94,21 @@ App({
     });
   },
 
-  // 支付 - 调用后端 Mock 支付接口
+  // 支付 - 调用后端支付接口
   payOrder(orderId) {
     return this.request({
       url: `/orders/${orderId}/pay`,
-      method: 'PUT',
-      data: { mock: true }
+      method: 'PUT'
+    }).then(res => {
+      // 后端返回 mock=true 时提示模拟支付
+      if (res.data && res.data.mock) {
+        wx.showToast({
+          title: '模拟支付成功',
+          icon: 'success',
+          duration: 1500
+        });
+      }
+      return res;
     });
   },
 

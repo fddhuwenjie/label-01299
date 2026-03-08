@@ -73,76 +73,73 @@ npm run dev
 
 ## 环境配置
 
-### 小程序端环境变量 (frontend-mp/app.js)
-
-在 `app.js` 的 `globalData` 中配置：
+### 小程序配置
 
 | 变量名 | 类型 | 默认值 | 说明 |
 |--------|------|--------|------|
-| `useMockMode` | boolean | `true` | 是否使用模拟模式（登录和支付） |
 | `baseUrl` | string | `http://localhost:3001/api` | 后端 API 地址 |
 
-#### useMockMode 说明
-
-- **`true`（开发模式）**：使用纯前端模拟登录和模拟支付，**无需启动后端服务**，所有数据在前端模拟，适合快速预览和开发调试
-- **`false`（生产模式）**：使用真实微信登录和微信支付，需要启动后端服务并配置微信相关参数
-
 ```javascript
-// 开发环境配置（纯前端，无需后端）
+// frontend-mp/app.js
 globalData: {
-  useMockMode: true,  // 使用模拟登录和模拟支付
-  baseUrl: 'http://localhost:3001/api'  // 此时不会实际请求后端
-}
-
-// 生产环境配置（需要后端服务）
-globalData: {
-  useMockMode: false,  // 使用真实微信登录和微信支付
-  baseUrl: 'https://your-api-domain.com/api'
+  baseUrl: 'http://localhost:3001/api'  // 开发环境
+  // baseUrl: 'https://your-api-domain.com/api'  // 生产环境
 }
 ```
-
-**Mock 模式特性：**
-- 纯前端运行，无需启动 Docker 或后端服务
-- 模拟登录自动生成测试用户
-- 模拟支付弹窗确认即完成
-- 订单数据保存在本地存储，刷新后保留
-- 适合快速查看小程序界面和交互流程
 
 ### 后端环境变量
 
 在 `docker-compose.yml` 或 `.env` 文件中配置：
 
-| 变量名 | 必填 | 说明 |
-|--------|------|------|
-| `DB_HOST` | 是 | 数据库主机地址 |
-| `DB_USER` | 是 | 数据库用户名 |
-| `DB_PASSWORD` | 是 | 数据库密码 |
-| `DB_NAME` | 是 | 数据库名称 |
-| `JWT_SECRET` | 是 | JWT 密钥 |
-| `WX_APPID` | 生产必填 | 小程序 AppID |
-| `WX_SECRET` | 生产必填 | 小程序 AppSecret |
-| `WX_MCH_ID` | 支付必填 | 微信支付商户号 |
-| `WX_MCH_KEY` | 支付必填 | 微信支付商户密钥 |
-| `WX_NOTIFY_URL` | 支付必填 | 支付回调通知地址 |
+| 变量名 | 必填 | 默认值 | 说明 |
+|--------|------|--------|------|
+| `DB_HOST` | 是 | - | 数据库主机地址 |
+| `DB_USER` | 是 | - | 数据库用户名 |
+| `DB_PASSWORD` | 是 | - | 数据库密码 |
+| `DB_NAME` | 是 | - | 数据库名称 |
+| `JWT_SECRET` | 是 | - | JWT 密钥 |
+| `MOCK_PAY` | 否 | `true` | 是否使用模拟支付（`true`=模拟，`false`=真实微信支付） |
+| `WX_APPID` | 生产必填 | - | 小程序 AppID |
+| `WX_SECRET` | 生产必填 | - | 小程序 AppSecret |
+| `WX_MCH_ID` | 支付必填 | - | 微信支付商户号 |
+| `WX_MCH_KEY` | 支付必填 | - | 微信支付商户密钥 |
+| `WX_NOTIFY_URL` | 支付必填 | - | 支付回调通知地址 |
 
-### 微信登录配置（生产环境）
+### Mock 模式说明
+
+项目默认运行在 Mock 模式下，无需配置微信相关参数即可完整体验所有功能：
+
+- **登录**：后端未配置 `WX_APPID` / `WX_SECRET` 时，自动使用模拟登录（固定 openid）
+- **支付**：`MOCK_PAY=true`（默认）时，支付接口直接将订单标记为已支付，前端会提示"模拟支付成功"
+
+### 生产环境配置
+
+#### 1. 微信登录
 
 1. 登录 [微信公众平台](https://mp.weixin.qq.com)
-2. 开发管理 -> 开发设置 -> 获取 AppID 和 AppSecret
-3. 开发管理 -> 开发设置 -> 配置服务器域名
-4. 在后端配置 `WX_APPID` 和 `WX_SECRET` 环境变量
+2. 开发管理 → 开发设置 → 获取 AppID 和 AppSecret
+3. 开发管理 → 开发设置 → 配置服务器域名
+4. 在 `docker-compose.yml` 中配置：
+   ```yaml
+   environment:
+     WX_APPID: your_appid
+     WX_SECRET: your_secret
+   ```
 
-### 微信支付配置（生产环境）
+#### 2. 微信支付
 
 1. 登录 [微信支付商户平台](https://pay.weixin.qq.com)
-2. 获取商户号（mchId）
-3. 设置 API 密钥
-4. 关联小程序 AppID
-5. 配置支付回调通知地址
-6. 在后端配置以下环境变量：
-   - `WX_MCH_ID`: 商户号
-   - `WX_MCH_KEY`: 商户密钥
-   - `WX_NOTIFY_URL`: 支付回调地址（如 `https://your-domain.com/api/orders/notify/wechat`）
+2. 获取商户号（mchId）和 API 密钥
+3. 关联小程序 AppID
+4. 配置支付回调通知地址
+5. 在 `docker-compose.yml` 中配置：
+   ```yaml
+   environment:
+     MOCK_PAY: false
+     WX_MCH_ID: your_mch_id
+     WX_MCH_KEY: your_mch_key
+     WX_NOTIFY_URL: https://your-domain.com/api/orders/notify/wechat
+   ```
 
 ## 项目结构
 
@@ -186,11 +183,11 @@ globalData: {
 ## 功能特性
 
 ### 用户端功能
-- 微信一键登录（支持模拟登录/真实登录切换）
+- 微信一键登录
 - 商品浏览与搜索
 - 购物车管理
 - 在线下单
-- 微信支付（支持模拟支付/真实支付切换）
+- 微信支付（默认模拟支付，通过 `MOCK_PAY` 环境变量切换真实支付）
 - 取餐码查看
 - 订单历史
 
