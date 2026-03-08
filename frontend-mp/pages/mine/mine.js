@@ -146,21 +146,7 @@ Page({
   },
 
   async handleLogin() {
-    const isMockMode = app.useMock();
-    
-    if (isMockMode) {
-      wx.showModal({
-        title: '开发模式',
-        content: '当前为模拟登录模式。\n\n真实微信登录请设置：\nuseMockMode: false',
-        confirmText: '继续登录',
-        cancelText: '取消',
-        success: async (res) => {
-          if (res.confirm) await this.doLogin();
-        }
-      });
-    } else {
-      await this.doLogin();
-    }
+    await this.doLogin();
   },
 
   async doLogin() {

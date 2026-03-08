@@ -131,7 +131,7 @@ Page({
     const { order } = e.currentTarget.dataset;
     
     try {
-      await app.pay(order.id, order.total_amount);
+      await app.payOrder(order.id);
       
       wx.showToast({
         title: '支付成功',

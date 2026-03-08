@@ -237,7 +237,7 @@ Page({
       
       // 发起支付
       try {
-        await app.pay(orderId, totalAmount);
+        await app.payOrder(orderId);
         
         // 支付成功，清空购物车
         app.clearCart();
