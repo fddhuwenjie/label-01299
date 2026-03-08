@@ -38,7 +38,7 @@
         </el-form-item>
       </el-form>
       <div class="login-footer">
-        <p>测试账号：13800138000 / admin123</p>
+        <p>Coffee House 管理系统</p>
       </div>
     </div>
   </div>
