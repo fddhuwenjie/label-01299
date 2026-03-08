@@ -38,7 +38,7 @@ services:
       DB_PASSWORD: coffee123
       DB_NAME: coffee_shop
       JWT_SECRET: coffee-shop-secret-key-2024
-      BASE_URL: http://localhost:8081
+      BASE_URL: http://localhost:3001
       # Mock 开关（true=模拟模式，false=真实模式）
       MOCK_PAY: ${MOCK_PAY:-true}
       # 微信小程序配置（生产环境必填）

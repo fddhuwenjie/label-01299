@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const db = require('../config/database');
 const { verifyToken, verifyAdmin } = require('../middleware/auth');
+const { resolveProductImages, resolveImageUrl, normalizeImagePath } = require('../utils/image');
 
 // 获取商品列表
 router.get('/', async (req, res) => {
@@ -44,7 +45,7 @@ router.get('/', async (req, res) => {
     res.json({
       code: 0,
       data: {
-        list: products,
+        list: resolveProductImages(products),
         total: countResult[0].total,
         page: parseInt(page),
         limit: parseInt(limit)
@@ -69,9 +70,10 @@ router.get('/:id', async (req, res) => {
       return res.status(404).json({ code: 404, message: '商品不存在' });
     }
     
+    const product = { ...products[0], image: resolveImageUrl(products[0].image) };
     res.json({
       code: 0,
-      data: products[0]
+      data: product
     });
   } catch (error) {
     console.error('获取商品详情失败:', error);
@@ -86,7 +88,7 @@ router.post('/', verifyToken, verifyAdmin, async (req, res) => {
     
     const [result] = await db.query(
       'INSERT INTO products (category_id, name, description, price, image, specs) VALUES (?, ?, ?, ?, ?, ?)',
-      [category_id, name, description, price, image, JSON.stringify(specs || {})]
+      [category_id, name, description, price, normalizeImagePath(image), JSON.stringify(specs || {})]
     );
     
     res.json({
@@ -108,7 +110,7 @@ router.put('/:id', verifyToken, verifyAdmin, async (req, res) => {
     
     await db.query(
       'UPDATE products SET category_id = ?, name = ?, description = ?, price = ?, image = ?, specs = ?, status = ? WHERE id = ?',
-      [category_id, name, description, price, image, JSON.stringify(specs || {}), status, id]
+      [category_id, name, description, price, normalizeImagePath(image), JSON.stringify(specs || {}), status, id]
     );
     
     res.json({ code: 0, message: '更新成功' });

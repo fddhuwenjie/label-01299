@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const db = require('../config/database');
 const { verifyToken, verifyAdmin } = require('../middleware/auth');
+const { resolveCategoryIcons, resolveProductImages, normalizeImagePath } = require('../utils/image');
 
 // 获取分类列表
 router.get('/', async (req, res) => {
@@ -12,7 +13,7 @@ router.get('/', async (req, res) => {
     
     res.json({
       code: 0,
-      data: categories
+      data: resolveCategoryIcons(categories)
     });
   } catch (error) {
     console.error('获取分类列表失败:', error);
@@ -32,12 +33,12 @@ router.get('/with-products', async (req, res) => {
         'SELECT * FROM products WHERE category_id = ? AND status = 1 ORDER BY sales DESC',
         [category.id]
       );
-      category.products = products;
+      category.products = resolveProductImages(products);
     }
     
     res.json({
       code: 0,
-      data: categories
+      data: resolveCategoryIcons(categories)
     });
   } catch (error) {
     console.error('获取分类商品失败:', error);
@@ -52,7 +53,7 @@ router.post('/', verifyToken, verifyAdmin, async (req, res) => {
     
     const [result] = await db.query(
       'INSERT INTO categories (name, icon, sort_order) VALUES (?, ?, ?)',
-      [name, icon, sort_order || 0]
+      [name, normalizeImagePath(icon), sort_order || 0]
     );
     
     res.json({
@@ -74,7 +75,7 @@ router.put('/:id', verifyToken, verifyAdmin, async (req, res) => {
     
     await db.query(
       'UPDATE categories SET name = ?, icon = ?, sort_order = ?, status = ? WHERE id = ?',
-      [name, icon, sort_order, status, id]
+      [name, normalizeImagePath(icon), sort_order, status, id]
     );
     
     res.json({ code: 0, message: '更新成功' });

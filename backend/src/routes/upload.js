@@ -49,9 +49,8 @@ router.post('/image', verifyToken, verifyAdmin, upload.single('file'), (req, res
       return res.status(400).json({ code: 400, message: '请选择要上传的图片' });
     }
 
-    // 生成访问URL
-    const baseUrl = process.env.BASE_URL || `http://localhost:${process.env.PORT || 3000}`;
-    const imageUrl = `${baseUrl}/uploads/${req.file.filename}`;
+    // 生成相对路径（前端通过 nginx 代理访问）
+    const imageUrl = `/uploads/${req.file.filename}`;
 
     res.json({
       code: 0,
